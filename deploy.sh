@@ -81,12 +81,12 @@ sudo ln -s "${SHARED}/seeders" "${NEW_WEB_RELEASE}/database/seeders"
 echo "=== Permissions ==="
 sudo chown -R www-data:www-data "${NEW_WEB_RELEASE}"
 sudo chmod -R 755 "${NEW_WEB_RELEASE}"
-
 #sudo chown www-data:www-data "${SHARED}/database.db"
 #sudo chmod 664 "${SHARED}/database.db"
 
 echo ">>> Optimisation laraval"
 cd "${NEW_WEB_RELEASE}"
+sudo -u www-data touch storage/logs/laravel.log
 sudo -u www-data php artisan down || true
 sudo -u www-data php artisan migrate || true
 sudo -u www-data php artisan storage:link
