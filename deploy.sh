@@ -58,6 +58,8 @@ sudo cp -r ${NEW_BUILD}/routes ${NEW_WEB_RELEASE}
 sudo cp -r ${NEW_BUILD}/storage ${NEW_WEB_RELEASE}
 sudo cp -r ${NEW_BUILD}/vendor ${NEW_WEB_RELEASE}
 sudo cp -r ${NEW_BUILD}/composer.* ${NEW_WEB_RELEASE}
+sudo cp -r ${NEW_BUILD}/scripts/ ${NEW_WEB_RELEASE}
+sudo rm -rf ${NEW_WEB_RELEASE}/scripts/test
 
 # === SYMLINK des éléments partagés ===
 echo "=== Symlink shared ==="

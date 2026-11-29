@@ -195,7 +195,7 @@ class FFBBService:
                     if not isinstance(rencontres, list):
                         raise ValueError("La réponse FFBB ne contient pas les rencontres de la poule.")
                     print(
-                        "  poule {} {} {} rencontres".format(
+                        "  poule {} {} {} {} rencontres".format(
                             champId,
                             _get(poule, "id"),
                             _get(poule, "nom"),
@@ -208,6 +208,8 @@ class FFBBService:
 
     def refreshStanding(self, champId, classement) -> int:
         """Remplace le snapshot de classement du championnat par les données FFBB."""
+        if classement is None :
+            return 0
         cur = self.con.cursor()
         championship = cur.execute(
             "SELECT external_id,pool_external_id "
@@ -358,7 +360,7 @@ class FFBBService:
                 "UPDATE championship_gamedays "
                 "SET date=?, source='desimone', external_id=? "
                 "WHERE id=?",
-                (date, f"{pouleId}:{number}", gamedayId),
+                (date.isoformat(), f"{pouleId}:{number}", gamedayId),
             )
         else:
             cur.execute(
@@ -415,7 +417,7 @@ class FFBBService:
                     gamedayId,
                     team1Id,
                     team2Id,
-                    _get(ffbbrencontre, "date_rencontre"),
+                    _get(ffbbrencontre, "date_rencontre").isoformat(),
                     home_score,
                     away_score,
                     status,
@@ -435,7 +437,7 @@ class FFBBService:
                 (
                     team1Id,
                     team2Id,
-                    _get(ffbbrencontre, "date_rencontre"),
+                    _get(ffbbrencontre, "date_rencontre").isoformat(),
                     home_score,
                     away_score,
                     status,
