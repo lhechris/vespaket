@@ -4,9 +4,11 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Notifications\Dispatcher;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use NotificationChannels\WebPush\HasPushSubscriptions;
@@ -18,6 +20,20 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
     use HasPushSubscriptions;
+
+    public function notify($instance)
+    {
+        if (!config('app.demo')) {
+            app(Dispatcher::class)->send($this, $instance);
+        }
+    }
+
+    public function notifyNow($instance, ?array $channels = null)
+    {
+        if (!config('app.demo')) {
+            app(Dispatcher::class)->sendNow($this, $instance, $channels);
+        }
+    }
 
     const ROLE_ADMIN = 'admin';
     const ROLE_COACH = 'coach';
@@ -45,6 +61,13 @@ class User extends Authenticatable
     public function ownedTeams()
     {
         return $this->belongsToMany(Team::class, 'team_owner')
+            ->withTimestamps();
+    }
+
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(Member::class)
+            ->withPivot('relation')
             ->withTimestamps();
     }
 

@@ -8,6 +8,7 @@ use App\Models\ChampionshipStandingEntries;
 use App\Models\Team;
 use Carbon\Carbon;
 use Database\Seeders\ChampionshipSeeder;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,22 +29,44 @@ class ChampionshipSeederTest extends TestCase
 
         (new ChampionshipSeeder)->run();
 
-        $championship = Championship::query()->sole();
+        $team = Team::query()->where('name', 'U13F2')->firstOrFail();
+        $championship = Championship::query()->where('category', 'U13F2')->sole();
 
-        $this->assertSame('Championnat départemental', $championship->name);
-        $this->assertSame(8, $championship->teams()->count());
-        $this->assertSame(7, $championship->gamedays()->count());
-        $this->assertSame(28, ChampionshipGames::query()->count());
-        $this->assertSame(16, ChampionshipGames::query()->where('status', 'completed')->count());
-        $this->assertSame(12, ChampionshipGames::query()->where('status', 'scheduled')->count());
-        $this->assertSame(8, ChampionshipStandingEntries::query()->count());
-        $this->assertNotNull($championship->teams()->whereNotNull('team_id')->first());
+        $this->assertSame('Championnat départemental U13F2', $championship->name);
+        $this->assertSame(10, Championship::query()->count());
         $this->assertSame(
-            'Basket Club du Val',
-            $championship->teams()->where('external_id', 'demo-team-2')->value('name')
+            ['U11M1', 'U11F1', 'U13M1', 'U13F1', 'U13F2', 'U15M1', 'U15F1', 'U18M1', 'U18F1', 'SG1'],
+            Championship::query()->orderBy('id')->pluck('category')->all()
+        );
+        $this->assertSame(10, $championship->teams()->count());
+        $this->assertSame(9, $championship->gamedays()->count());
+        $this->assertSame(45, $championship->gamedays()->withCount('games')->get()->sum('games_count'));
+        $this->assertSame(450, ChampionshipGames::query()->count());
+        $this->assertSame(200, ChampionshipGames::query()->where('status', 'completed')->count());
+        $this->assertSame(250, ChampionshipGames::query()->where('status', 'scheduled')->count());
+        $this->assertSame(100, ChampionshipStandingEntries::query()->count());
+        $this->assertSame(1, $championship->teams()->where('team_id', $team->id)->count());
+        $this->assertDatabaseCount('teams', 10);
+        $this->assertSame(
+            [
+                'U13F2',
+                'Basket Club du Val U13F2',
+                'AS des Coteaux U13F2',
+                'Étoile Sportive U13F2',
+                'Union Basket U13F2',
+                'Stade Municipal U13F2',
+                'Basket de la Plaine U13F2',
+                'Olympique Basket U13F2',
+                'Sporting Club U13F2',
+                'Entente Basket U13F2',
+            ],
+            $championship->teams()->orderBy('id')->pluck('name')->all()
         );
 
-        $playedGames = ChampionshipGames::query()->where('status', 'completed')->get();
+        $playedGames = ChampionshipGames::query()
+            ->whereIn('matchday_id', $championship->gamedays()->pluck('id'))
+            ->where('status', 'completed')
+            ->get();
         $this->assertSame(4, $playedGames->groupBy('matchday_id')->count());
         $this->assertTrue($playedGames->every(
             fn (ChampionshipGames $game): bool => $game->home_score !== null && $game->away_score !== null
@@ -55,13 +78,34 @@ class ChampionshipSeederTest extends TestCase
         (new ChampionshipSeeder)->run();
         (new ChampionshipSeeder)->run();
 
-        $this->assertDatabaseCount('championships', 1);
-        $this->assertDatabaseCount('teams', 1);
-        $this->assertDatabaseCount('championship_teams', 8);
-        $this->assertDatabaseCount('championship_gamedays', 7);
-        $this->assertDatabaseCount('championship_games', 28);
-        $this->assertDatabaseCount('championship_standing_snapshots', 1);
-        $this->assertDatabaseCount('championship_standing_entries', 8);
-        $this->assertSame(1, Team::query()->where('name', 'Vespaket U13 (démo)')->count());
+        $this->assertDatabaseCount('championships', 10);
+        $this->assertDatabaseCount('teams', 10);
+        $this->assertDatabaseCount('championship_teams', 100);
+        $this->assertDatabaseCount('championship_gamedays', 90);
+        $this->assertDatabaseCount('championship_games', 450);
+        $this->assertDatabaseCount('championship_standing_snapshots', 10);
+        $this->assertDatabaseCount('championship_standing_entries', 100);
+        $this->assertSame(10, Team::query()->whereIn('name', ChampionshipSeeder::TEAM_NAMES)->count());
+    }
+
+    public function test_it_creates_one_team_for_each_demo_championship(): void
+    {
+        config(['app.demo' => true]);
+        (new DemoSeeder)->run();
+        (new ChampionshipSeeder)->run();
+
+        $this->assertDatabaseCount('teams', 10);
+        $this->assertDatabaseCount('championships', 10);
+        $this->assertDatabaseMissing('users', ['email' => DemoSeeder::USER_EMAIL]);
+
+        foreach (ChampionshipSeeder::TEAM_NAMES as $name) {
+            $team = Team::query()->where('name', $name)->firstOrFail();
+            $championship = Championship::query()->where('category', $name)->firstOrFail();
+
+            $this->assertSame(
+                $team->id,
+                $championship->teams()->whereNotNull('team_id')->value('team_id')
+            );
+        }
     }
 }

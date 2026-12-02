@@ -111,6 +111,17 @@ php artisan db:seed --class=Database\Seeders\PlaceSeeder
 php artisan db:seed --class=Database\Seeders\UserSeeder
 ```
 
+### Instance de démonstration
+
+Pour remplir la base avec des données synthétiques et proposer un accès coach de démonstration, activez `DEMO=true` dans `.env`, puis lancez :
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+La base démo comprend 50 membres générés avec Faker, dix comptes parents associés à des membres (`@example.com`), une équipe applicative (`U13F2`) et dix championnats avec des matchs fictifs (par exemple `U11M1`, `U13F2`, `U15M1` et `SG1`). La page `/demo` crée ou réutilise le compte coach de démonstration et ouvre sa session. Le mode démo désactive les notifications et l’authentification Google. Remettez `DEMO=false` pour désactiver cette page et ces comportements.
+
 ## Développement
 
 Lancez les services de développement avec :

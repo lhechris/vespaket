@@ -31,10 +31,13 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/auth/google', function () {
+    abort_if(config('app.demo'), 404);
+
     return Socialite::driver('google')->redirect();
 });
 
 Route::get('/auth/google/callback', function () {
+    abort_if(config('app.demo'), 404);
 
     $googleUser = Socialite::driver('google')->user();
     $googleRawUser =  $googleUser->getRaw();

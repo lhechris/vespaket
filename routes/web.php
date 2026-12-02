@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Livewire\Team;
 use App\Livewire\Licensee;
 use App\Livewire\Dashboard;
+use App\Livewire\Demo;
 use App\Livewire\User;
 use App\Livewire\Game;
 use App\Livewire\Training;
@@ -30,6 +31,8 @@ Route::get('/', function () {
             ? redirect()->route('dashboard')
             : view('welcome');
 });
+
+Route::get('/demo', Demo::class)->middleware('guest')->name('demo');
 
 /*Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

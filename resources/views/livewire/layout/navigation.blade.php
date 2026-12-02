@@ -2,6 +2,8 @@
 
 use App\Livewire\Actions\Logout;
 use App\Models\Team;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Livewire\Volt\Component;
 
 
@@ -42,6 +44,19 @@ new class extends Component
      */
     public function logout(Logout $logout): void
     {
+        if (config('app.demo') && auth()->user()) {
+            $user = auth()->user();
+
+            DB::transaction(function () use ($user): void {
+                Team::query()
+                    ->where('owner_id', $user->id)
+                    ->update(['owner_id' => null]);
+
+                $user->ownedTeams()->detach();
+                User::query()->whereKey($user->getKey())->delete();
+            });
+        }
+
         $logout();
 
         $this->redirect('/', navigate: true);

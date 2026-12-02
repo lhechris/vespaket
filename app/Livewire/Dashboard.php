@@ -91,7 +91,7 @@ class Dashboard extends Component
         ->whereBetween('date', [now(), now()->addDays(5)])
         ->get();
 
-        if ($games->isNotEmpty()) {
+        if ($games->isNotEmpty() && !config('app.demo')) {
 
             if (session()->has('notified')) return;
             session()->put('notified', true);

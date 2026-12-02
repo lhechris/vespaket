@@ -25,11 +25,15 @@ class PlaceSeeder extends Seeder
             $data = array_combine($header, $row);
 
             Place::updateOrCreate(
-                ['name' => $data['name']],
+                [
+                 'label' => $data['label'], 
+                 'cp' => $data['cp']
+                ],
                 [
                     'lat' => (float) $data['lat'],
                     'lng' => (float) $data['lng'],
                     'address' => $data['address'],
+                    'city' => $data['city'],
                 ]
             );
         }

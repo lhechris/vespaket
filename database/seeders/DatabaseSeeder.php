@@ -15,6 +15,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (config('app.demo')) {
+            $this->call([
+                DemoSeeder::class,
+                ChampionshipSeeder::class,
+                ChampionshipGameImportSeeder::class,
+                PlaceSeeder::class,
+            ]);
+
+            return;
+        }
+
         // User::factory(10)->create();
 
         /*User::factory()->create([
