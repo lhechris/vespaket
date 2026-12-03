@@ -33,6 +33,7 @@ class ChampionshipGameImportSeeder extends Seeder
             ->update([
                 'called'   => 1,
                 'selected' => 1,
+                'availability' => 'yes',
             ]);
     }
 }

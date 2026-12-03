@@ -74,8 +74,8 @@ function cree_symlink () {
     sudo rm -f "${dirwww}/.env"
     sudo ln -s "${dirdst}/.env" "${dirwww}/.env"
 
-    sudo rm -rf "${dirwww}/database/seeders"
-    sudo ln -s "${dirdst}/seeders" "${dirwww}/database/seeders"
+    #sudo rm -rf "${dirwww}/database/seeders"
+    #sudo ln -s "${dirdst}/seeders" "${dirwww}/database/seeders"
 }
 
 # === PERMISSIONS ===

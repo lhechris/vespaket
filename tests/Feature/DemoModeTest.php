@@ -145,6 +145,29 @@ class DemoModeTest extends TestCase
     {
         config(['app.demo' => true]);
         $user = User::factory()->create(['role' => User::ROLE_COACH]);
+        $licensee = Licensee::create([
+            'name' => 'Coach',
+            'firstname' => 'Demo',
+            'licence' => 'DEMO-COACH',
+        ]);
+        $user->licensees()->attach($licensee);
+        $member = Member::create([
+            'licensee_id' => $licensee->id,
+            'type' => Member::TYPE_COACH,
+        ]);
+
+        $otherUser = User::factory()->create();
+        $sharedLicensee = Licensee::create([
+            'name' => 'Shared',
+            'firstname' => 'Demo',
+        ]);
+        $user->licensees()->attach($sharedLicensee);
+        $otherUser->licensees()->attach($sharedLicensee);
+        $sharedMember = Member::create([
+            'licensee_id' => $sharedLicensee->id,
+            'type' => Member::TYPE_PLAYER,
+        ]);
+
         $team = Team::factory()->create(['owner_id' => $user->id]);
         $team->owners()->attach($user);
 
@@ -166,6 +189,8 @@ class DemoModeTest extends TestCase
             'user_id' => $user->id,
         ]);
         $this->assertDatabaseMissing('users', ['id' => $user->id]);
+        $this->assertDatabaseMissing('members', ['id' => $member->id]);
+        $this->assertDatabaseHas('members', ['id' => $sharedMember->id]);
     }
 
     public function test_logout_does_not_delete_the_user_outside_demo_mode(): void

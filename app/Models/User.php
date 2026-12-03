@@ -64,13 +64,6 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
-    public function members(): BelongsToMany
-    {
-        return $this->belongsToMany(Member::class)
-            ->withPivot('relation')
-            ->withTimestamps();
-    }
-
     public function licensees()
     {
         return $this->belongsToMany(Licensee::class)
@@ -81,12 +74,6 @@ class User extends Authenticatable
     {
         return $this->hasMany(Invitation::class);
     }
-
-    public function children()
-    {
-        return $this->members()->wherePivot('relation', 'parent');
-    }
-
 
     public function isAdmin(): bool
     {

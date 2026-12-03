@@ -15,11 +15,11 @@
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^3.6.4",
         "livewire/volt": "^1.7.0",
+        "fakerphp/faker": "^1.23",
         "phpoffice/phpspreadsheet": "^5.9"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^4.4",
-        "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
         "laravel/pint": "^1.27",

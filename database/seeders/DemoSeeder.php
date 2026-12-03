@@ -56,24 +56,24 @@ class DemoSeeder extends Seeder
             foreach ($teams as $team) {
                 if (substr($team->name,0,3) === 'U11') {
                     GameOption::create([
-                        'name' => 'opposition','team_id' => $team->id,'display' => GameOption::DISP_COACH,
+                        'name' => 'Opposition','team_id' => $team->id,'display' => GameOption::DISP_COACH,
                         'type' => GameOption::TYPE_OPPOSITION,'order' => 0
                     ]);
                 }
                 GameOption::create([
-                    'name' => 'collation','team_id' => $team->id,'display' => GameOption::DISP_ALL,
+                    'name' => 'Numéro','team_id' => $team->id,'display' => GameOption::DISP_ALL,
                     'type' => GameOption::TYPE_NUM,'order' => 1
                 ]);
                 GameOption::create([
-                    'name' => 'collation','team_id' => $team->id,'display' => GameOption::DISP_ALL_EDITABLE,
+                    'name' => 'Collation','team_id' => $team->id,'display' => GameOption::DISP_ALL_EDITABLE,
                     'type' => GameOption::TYPE_CHECKBOX,'order' => 2
                 ]);
                 GameOption::create([
-                    'name' => 'points','team_id' => $team->id,'display' => GameOption::DISP_STAT,
+                    'name' => 'Points','team_id' => $team->id,'display' => GameOption::DISP_STAT,
                     'type' => GameOption::TYPE_NUM,'order' => 3
                 ]);
                 GameOption::create([
-                    'name' => 'fautes','team_id' => $team->id,'display' => GameOption::DISP_STAT,
+                    'name' => 'Fautes','team_id' => $team->id,'display' => GameOption::DISP_STAT,
                     'type' => GameOption::TYPE_NUM,'order' => 4
                 ]);
                 for ($index = 0; $index < 10; $index++) {
@@ -163,9 +163,6 @@ class DemoSeeder extends Seeder
         $member->type = $memberType;
         $member->numero = $jerseyNumber;
         $member->save();
-        $user->members()->syncWithoutDetaching([
-            $member->id => ['relation' => $userRole === User::ROLE_PARENT ? 'parent' : 'self'],
-        ]);
     }
 
     private function removePreviousDemoAccountsAndMembers(): void

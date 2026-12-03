@@ -53,6 +53,12 @@ new class extends Component
                     ->update(['owner_id' => null]);
 
                 $user->ownedTeams()->detach();
+
+                $user->licensees()
+                    ->whereDoesntHave('users', fn ($query) => $query->where('users.id', '<>', $user->getKey()))
+                    ->get()
+                    ->each(fn ($licensee) => $licensee->members()->delete());
+
                 User::query()->whereKey($user->getKey())->delete();
             });
         }

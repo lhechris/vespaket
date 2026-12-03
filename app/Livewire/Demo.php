@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Member;
 use App\Models\Team;
 use App\Models\User;
+use App\Models\Licensee;
 use Faker\Factory as FakerFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
@@ -48,6 +49,18 @@ class Demo extends Component
                 'password' => Str::random(48),
                 'role' => User::ROLE_COACH,
                 'email_verified_at' => now(),
+            ]);
+            $licensee = Licensee::create(
+                [   'licence' => 'COACH'.$faker->numerify('######'),
+                    'name' => $user->name, 
+                    'firstname' => $user->firstname
+                ]);            
+            $user->licensees()->syncWithoutDetaching([$licensee->id]);
+            
+            $member = Member::create([
+                    'licensee_id' => $licensee->id,
+                    'team_id' => $team->id,
+                    'type' => Member::TYPE_COACH,
             ]);
 
             $team->update(['owner_id' => $user->id]);
