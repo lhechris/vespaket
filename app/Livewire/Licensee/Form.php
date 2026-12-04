@@ -61,7 +61,7 @@ class Form extends Component
         $assignments = [];
 
         if ($this->licensee) {
-            foreach ($this->licensee->members()->with('team')->get() as $member) {
+            foreach ($this->licensee->members()->where('active', true)->with('team')->get() as $member) {
                 if (! array_key_exists($member->type, self::ROLES)) {
                     continue;
                 }
@@ -149,7 +149,7 @@ class Form extends Component
 
     private function syncTeamAssignments(Licensee $licensee, Collection $teams, array $desiredRoles): void
     {
-        $members = $licensee->members()->with('team')->get();
+        $members = $licensee->members()->where('active', true)->with('team')->get();
         $availableTeamIds = $teams->modelKeys();
 
         foreach ($members as $member) {
@@ -158,6 +158,28 @@ class Form extends Component
             }
 
             $teamId = (int) $member->team_id;
+            $replacementRole = match ($member->type) {
+                Member::TYPE_PLAYER => Member::TYPE_SUB,
+                Member::TYPE_SUB => Member::TYPE_PLAYER,
+                default => null,
+            };
+            if (
+                $replacementRole !== null
+                && ($desiredRoles[$teamId][$replacementRole] ?? false)
+                && ! $members->contains(fn (Member $candidate): bool => (
+                    $candidate->active
+                    && $candidate->type === $replacementRole
+                    && (int) $candidate->team_id === $teamId
+                ))
+            ) {
+                $member->update(['type' => $replacementRole]);
+                DB::table('game_member')
+                    ->where('member_id', $member->id)
+                    ->whereIn('game_id', DB::table('games')->select('id')->where('date', '>', now()))
+                    ->update(['called' => $replacementRole === Member::TYPE_PLAYER]);
+                continue;
+            }
+
             if (
                 $member->team_id !== null
                 && in_array($teamId, $availableTeamIds, true)
@@ -179,12 +201,15 @@ class Form extends Component
                 }
 
                 $member = $members->first(fn (Member $candidate): bool => (
-                    $candidate->type === $role
+                    $candidate->active
+                    && $candidate->type === $role
                     && (int) $candidate->team_id === (int) $teamId
                 ));
                 if (! $member) {
                     $member = $members->first(fn (Member $candidate): bool => (
-                        $candidate->type === $role && $candidate->team_id === null
+                        $candidate->active
+                        && $candidate->type === $role
+                        && $candidate->team_id === null
                     ));
 
                     if ($member) {
@@ -237,7 +262,7 @@ class Form extends Component
                 $event->members()->detach($member->id);
             }
         }
-        $member->delete();
+        $member->update(['active' => false]);
     }
 
     public function render(): View

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Livewire\Licensee\Form;
 use App\Livewire\Licensee\Index;
 use App\Livewire\Team\ManageMembers;
+use App\Models\Event;
 use App\Models\Game;
 use App\Models\Licensee;
 use App\Models\Member;
@@ -178,10 +179,22 @@ class LicenseeTest extends TestCase
             ->call('save')
             ->assertHasNoErrors();
 
-        $this->assertTrue($teamA->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_COACH)->exists());
-        $this->assertTrue($teamB->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_PLAYER)->exists());
-        $this->assertFalse($teamA->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_PLAYER)->exists());
-        $this->assertFalse($teamB->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_COACH)->exists());
+        $this->assertTrue($teamA->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_COACH)->where('active', true)->exists());
+        $this->assertTrue($teamB->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_PLAYER)->where('active', true)->exists());
+        $this->assertFalse($teamA->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_PLAYER)->where('active', true)->exists());
+        $this->assertFalse($teamB->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_COACH)->where('active', true)->exists());
+        $this->assertDatabaseHas('members', [
+            'licensee_id' => $licensee->id,
+            'team_id' => $teamA->id,
+            'type' => Member::TYPE_PLAYER,
+            'active' => false,
+        ]);
+        $this->assertDatabaseHas('members', [
+            'licensee_id' => $licensee->id,
+            'team_id' => $teamB->id,
+            'type' => Member::TYPE_COACH,
+            'active' => false,
+        ]);
 
         Livewire::actingAs($user)
             ->test(Form::class, ['licensee' => $licensee])
@@ -190,7 +203,12 @@ class LicenseeTest extends TestCase
             ->call('save')
             ->assertHasNoErrors();
 
-        $this->assertFalse($teamA->members()->where('licensee_id', $licensee->id)->where('type', Member::TYPE_PLAYER)->exists());
+        $this->assertDatabaseHas('members', [
+            'licensee_id' => $licensee->id,
+            'team_id' => $teamA->id,
+            'type' => Member::TYPE_COACH,
+            'active' => false,
+        ]);
     }
 
     public function test_licensee_form_assigns_and_removes_substitutes_from_a_team(): void
@@ -201,6 +219,11 @@ class LicenseeTest extends TestCase
         $game = Game::factory()->create([
             'team_id' => $team->id,
             'date' => now()->addDay(),
+        ]);
+        $event = Event::create([
+            'team_id' => $team->id,
+            'titre' => 'Entraînement',
+            'date' => now()->addDays(2),
         ]);
 
         Livewire::actingAs($user)
@@ -218,6 +241,7 @@ class LicenseeTest extends TestCase
         $substitute = $licensee->members()->where('type', Member::TYPE_SUB)->firstOrFail();
         $this->assertSame($team->id, $substitute->team_id);
         $this->assertTrue($game->members()->whereKey($substitute->id)->exists());
+        $this->assertTrue($event->members()->whereKey($substitute->id)->exists());
 
         Livewire::actingAs($user)
             ->test(Form::class, ['licensee' => $licensee])
@@ -226,8 +250,67 @@ class LicenseeTest extends TestCase
             ->call('save')
             ->assertHasNoErrors();
 
-        $this->assertDatabaseMissing('members', ['id' => $substitute->id]);
+        $this->assertDatabaseHas('members', ['id' => $substitute->id, 'active' => false]);
         $this->assertFalse($game->members()->whereKey($substitute->id)->exists());
+        $this->assertFalse($event->members()->whereKey($substitute->id)->exists());
+    }
+
+    public function test_licensee_form_replaces_player_and_substitute_roles_without_recreating_member(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_COACH]);
+        $team = Team::factory()->create();
+        $team->owners()->attach($user);
+        $licensee = Licensee::create([
+            'firstname' => 'Camille',
+            'name' => 'Martin',
+        ]);
+        $player = $licensee->members()->create([
+            'type' => Member::TYPE_PLAYER,
+            'team_id' => $team->id,
+        ]);
+        $futureGame = Game::factory()->create([
+            'team_id' => $team->id,
+            'date' => now()->addDay(),
+        ]);
+        $futureGame->members()->attach($player->id);
+
+        Livewire::actingAs($user)
+            ->test(Form::class, ['licensee' => $licensee])
+            ->set('teamAssignments.0.roles.player', false)
+            ->set('teamAssignments.0.roles.sub', true)
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('members', [
+            'id' => $player->id,
+            'type' => Member::TYPE_SUB,
+            'active' => true,
+        ]);
+        $this->assertSame(1, $licensee->members()->where('active', true)->count());
+        $this->assertTrue($futureGame->members()->whereKey($player->id)->exists());
+        $this->assertDatabaseHas('game_member', [
+            'game_id' => $futureGame->id,
+            'member_id' => $player->id,
+            'called' => false,
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(Form::class, ['licensee' => $licensee])
+            ->set('teamAssignments.0.roles.sub', false)
+            ->set('teamAssignments.0.roles.player', true)
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('members', [
+            'id' => $player->id,
+            'type' => Member::TYPE_PLAYER,
+            'active' => true,
+        ]);
+        $this->assertDatabaseHas('game_member', [
+            'game_id' => $futureGame->id,
+            'member_id' => $player->id,
+            'called' => true,
+        ]);
     }
 
     public function test_team_member_search_uses_licensee_identity_and_adds_a_member_by_role(): void

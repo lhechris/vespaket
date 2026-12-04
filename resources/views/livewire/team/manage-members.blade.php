@@ -63,20 +63,28 @@
             <tr>
                 <th scope="col" class="px-6 py-3 font-bold">{{ __('vespaket.first_name') }}</th>
                 <th scope="col" class="px-6 py-3 font-bold">{{ __('vespaket.role') }}</th>
+                <th scope="col" class="px-6 py-3 font-bold">{{ __('vespaket.active') }}</th>
                 <th scope="col" class="px-6 py-3 font-bold"></th>
             </tr>
         </thead>
         <tbody>
             @foreach($members as $member)
-            <tr class="odd:bg-gray-700 even:bg-gray-800 border-b border-default">
+            <tr class="odd:bg-gray-700 even:bg-gray-800 border-b border-default {{ $member->active?'':'text-gray-400' }}">
                 <td class="px-6 py-4">
                     {{ $member->licensee->firstname.' '.$member->licensee->name }}
                 </td>
                 <td class="px-6 py-4">{{ $member->type }}</td>
+                <td class="px-6 py-4">{{ $member->active?'✅': '❌' }}</td>
                 <td class="px-6 py-4">
+                    @if($member->active)
                     <button wire:click="removeMember({{ $member->id }})" class="text-red-600">
                     {{ __('vespaket.remove') }}
                     </button>
+                    @else
+                    <button wire:click="addMember({{ $member->id }})" class="text-red-600">
+                    {{ __('vespaket.activate') }}
+                    </button>
+                    @endif
                 </td>
             </tr>
             @endforeach

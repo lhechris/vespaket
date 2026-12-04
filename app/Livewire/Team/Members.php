@@ -43,6 +43,7 @@ class Members extends Component
                         $query->where('member_training.present', 'yes');
                     }])
                     ->where('type',\App\Models\Member::TYPE_PLAYER)
+                    ->whereActive(true)
                     ->get();
 
         $this->otms = $this->team->members()
@@ -51,6 +52,7 @@ class Members extends Component
                         $query->where('game_member.selected', 1);
                     }])
                     ->where('type',\App\Models\Member::TYPE_OTM)
+                    ->whereActive(true)
                     ->get();    
 
         $this->subs = $this->team->members()
@@ -62,6 +64,7 @@ class Members extends Component
                         $query->where('member_training.present', 'yes');
                     }])
                     ->where('type',\App\Models\Member::TYPE_SUB)
+                    ->whereActive(true)
                     ->get();
     }
 

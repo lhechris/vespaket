@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 return [
     "absent"                => "Absent",
+    "activate"              => "Activate",
+    "active"                => "Active",
     "add_event"             => "Add event",
     "add_member"            => "Add member",
     "add_player_or_sub"     => "Add a player or a substitute",

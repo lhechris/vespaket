@@ -58,13 +58,13 @@ class ManageMembers extends Component
                 'team_id' => $this->team->id
             ]);
 
-            $this->addMember($member->id);
+            $this->attachMember($member->id);
         }
         
         $this->updatedSearch();
     }
 
-    private function addMember($memberId)
+    private function attachMember($memberId)
     {
         $this->authorize('TeamAccess', $this->team);
 
@@ -91,6 +91,19 @@ class ManageMembers extends Component
         }
     }
 
+    public function addMember($memberId)
+    {
+        $this->authorize('TeamAccess', $this->team);
+        \Log::debug("Ajoute member $memberId dans l'equipe ".$this->team->name);
+        $member = Member::findOrFail($memberId);
+        
+        $member->update(['active'=> true]);
+        
+        $this->attachMember($member->id);
+
+        
+    }
+
     public function removeMember($memberId)
     {
         $this->authorize('TeamAccess', $this->team);
@@ -112,9 +125,9 @@ class ManageMembers extends Component
                 \Log::info("detach $memberId dans l'event $event->id" );
                 $event->members()->detach($memberId);
             }
-        }        
-
-        $member->delete();
+        }      
+        $member->update(['active'=> false]);
+        //$member->delete();
 
     }
 
@@ -123,7 +136,10 @@ class ManageMembers extends Component
         $this->authorize('TeamAccess', $this->team);
         
         return view('livewire.team.manage-members', [
-            'members' => $this->team->members()->with('licensee')->get()->sortby([["type"],["licensee.firstname"]]),
+            'members' => $this->team->members()
+                                ->with('licensee')
+                                ->get()
+                                ->sortby([["type"],["licensee.firstname"]]),
         ])->layout('layouts.app');
     }
 }

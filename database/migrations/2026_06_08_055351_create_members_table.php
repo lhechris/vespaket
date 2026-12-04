@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('type'); // player, coach, otm
             $table->foreignId('team_id')->nullable()->constrained()->nullOnDelete();
             $table->integer('numero')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
         });
     }

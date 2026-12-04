@@ -17,6 +17,7 @@ class Member extends Model
     const TYPE_SUB = 'sub';
 
     protected $fillable = [
+        'active',
         'numero',
         'type',
         'licence',
