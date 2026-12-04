@@ -20,7 +20,7 @@
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-gray-700">{{ __('vespaket.description') }}</label>
-                        <input type="text" wire:model="eventDescription" class="w-full rounded border border-gray-300 px-3 py-2 text-black">
+                        <textearea type="text" wire:model="eventDescription" class="w-full rounded border border-gray-300 px-3 py-2 text-black"> </textearea>
                     </div>
                     <div class="flex gap-2">
                         <button wire:click="updateEvent()" class="bg-green-600 text-white px-3 py-2 rounded font-semibold hover:bg-green-700">
@@ -40,7 +40,7 @@
                 <p class="text-gray-900">
                     {{ __('vespaket.location') }} : {{ $event->location }}
                 </p>
-                <p>
+                <p class="whitespace-pre-line">
                 {{ $event->description }}
                 </p>
 

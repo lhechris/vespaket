@@ -10,7 +10,7 @@
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-700 text-yellow-300">
                     <p class="text-xs uppercase tracking-[0.16em] font-semibold text-yellow-200">{{ __('vespaket.description') }}</p>
-                    <p class="mt-2 text-base font-semibold">{{ $event->description }}</p>
+                    <p class="mt-2 text-base font-semibold whitespace-pre-line">{{ $event->description }}</p>
                 </div>
             </div>
         </div>

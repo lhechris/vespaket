@@ -68,6 +68,9 @@ function cree_symlink () {
     sudo rm -rf "${dirwww}/storage/app/public"
     sudo ln -s "${dirdst}/app/public" "${dirwww}/storage/app/public"
 
+    sudo rm -rf "${dirwww}/storage/app/csv"
+    sudo ln -s "${dirdst}/app/csv" "${dirwww}/storage/app/csv"
+
     sudo rm -rf "${dirwww}/storage/app/templates"
     sudo ln -s "${dirdst}/app/templates" "${dirwww}/storage/app/templates"
 
