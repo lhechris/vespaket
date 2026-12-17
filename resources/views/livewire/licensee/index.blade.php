@@ -1,4 +1,7 @@
-<div>
+<div
+    x-data
+    x-on:licensee-form-edit.window="$nextTick(() => $refs.licenseeForm.scrollIntoView({ behavior: 'smooth', block: 'start' }))"
+>
     <div class="space-y-6 p-0 sm:p-6">
         <div class="flex items-center justify-between gap-4">
             <h1 class="text-2xl font-bold text-gray-900">Gestion des licenciés</h1>
@@ -21,7 +24,9 @@
             </p>
         @endif
 
-        <livewire:licensee.form :licensee="$editingLicensee" :key="'licensee-form-' . ($editingLicensee?->id ?? 'new')" />
+        <div x-ref="licenseeForm" class="scroll-mt-6">
+            <livewire:licensee.form :licensee="$editingLicensee" :key="'licensee-form-' . ($editingLicensee?->id ?? 'new')" />
+        </div>
 
         @if($licenseesLastPage > 1)
             <div class="flex items-center justify-between gap-4 text-sm text-gray-700">
@@ -42,6 +47,7 @@
                         <th class="px-4 py-3">{{ __('vespaket.licensee') }}</th>
                         <th class="px-4 py-3">{{ __('vespaket.licence') }}</th>
                         <th class="px-4 py-3">{{ __('vespaket.teams') }}</th> 
+                        <th class="px-4 py-3">{{ __('vespaket.role_club') }}</th> 
                         <th class="px-4 py-3 text-right">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
@@ -58,6 +64,13 @@
                                 @empty
                                 {{ __('vespaket.no_teams') }}
                                 @endforelse
+                            </td>
+                            <td class="px-4 py-4">
+                                @foreach($licensee->cmembers as $member)
+                                <span class="block">
+                                    {{ __('vespaket.' . $member->role)}}
+                                </span>
+                                @endforeach
                             </td>
                             <td class="whitespace-nowrap px-4 py-2 text-right">
                                 <button wire:click="edit({{ $licensee->id }})" type="button" class="font-semibold text-yellow-400 hover:text-yellow-300">

@@ -13,7 +13,6 @@ class Member extends Model
     
     const TYPE_PLAYER = 'player';
     const TYPE_COACH = 'coach';
-    const TYPE_OTM = 'otm';
     const TYPE_SUB = 'sub';
 
     protected $fillable = [
@@ -90,10 +89,6 @@ class Member extends Model
     public function isplayer() 
     {
         return $this->type === self::TYPE_PLAYER;
-    }
-    public function isotm() 
-    {
-        return $this->type === self::TYPE_OTM;
     }
     public function iscoach() 
     {

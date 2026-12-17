@@ -24,6 +24,23 @@
             </div>
         </div>
 
+        <fieldset class="mt-6">
+            <legend class="text-base font-semibold">Rôle dans le club</legend>
+            <div class="mt-2 flex flex-wrap gap-4">
+                @foreach($clubRoleOptions as $role => $label)
+                    <label class="inline-flex items-center gap-2 text-sm">
+                        <input
+                            wire:model="clubRoles.{{ $role }}"
+                            type="checkbox"
+                            class="rounded border-gray-500 text-yellow-500 focus:ring-yellow-500"
+                        />
+                        {{ $label }}
+                    </label>
+                @endforeach
+            </div>
+            @error('clubRoles') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
+        </fieldset>
+
         <div class="mt-6">
             <div class="flex items-center justify-between gap-4">
                 <h3 class="text-base font-semibold">Équipes et rôles</h3>

@@ -15,6 +15,9 @@ CREATE TABLE championships (
     id INTEGER PRIMARY KEY,
     name VARCHAR NOT NULL,
     season VARCHAR NOT NULL,
+    category VARCHAR,
+    division VARCHAR,
+    pool VARCHAR,
     status VARCHAR NOT NULL DEFAULT 'active',
     source VARCHAR NOT NULL DEFAULT 'manual',
     external_id VARCHAR,
@@ -120,6 +123,41 @@ class FakeClient:
         }
 
 
+class ChampionshipClient:
+    def get_organisme(self, club_id):
+        return {
+            "engagements": [
+                {
+                    "idCompetition": {"id": "competition-1"},
+                    "idPoule": {"id": "pool-1"},
+                },
+                {
+                    "idCompetition": {
+                        "id": "200000002",
+                        "nom": "Old competition",
+                    },
+                    "idPoule": {"id": "pool-2"},
+                },
+                {
+                    "idCompetition": {"id": "200000002"},
+                    "idPoule": {"id": "pool-2"},
+                },
+            ]
+        }
+
+    def get_competition(self, competition_id):
+        return {
+            "id": competition_id,
+            "nom": "Regional U15",
+            "saison": "1037",
+            "code": "DFU15-3",
+            "categorie": {"code": "U15"},
+            "phases": [
+                {"poules": [{"id": "pool-2", "nom": "Poule B"}]}
+            ],
+        }
+
+
 class SalleModel:
     def __init__(self, libelle):
         self.libelle = libelle
@@ -156,6 +194,38 @@ class FFBBServiceTests(unittest.TestCase):
         self.assertEqual(self.service.get_teams(12374)[0]["id"], "42")
         self.assertEqual(self.service.get_poule("123456")["classement"][0]["position"], 1)
         self.assertEqual(self.service.get_classement("123456")[0]["position"], 1)
+
+    def test_check_new_championships_inserts_missing_competitions_once(self):
+        self.service.client = ChampionshipClient()
+
+        inserted = self.service.checkNewChampionships("12374")
+
+        self.assertEqual(inserted, 1)
+        row = self.service.con.execute(
+            "SELECT name,season,category,division,pool,status,source,"
+            "external_id,pool_external_id FROM championships "
+            "WHERE external_id='200000002'"
+        ).fetchone()
+        self.assertEqual(
+            row,
+            (
+                "Regional U15",
+                "1037",
+                "U15",
+                "DFU15-3",
+                "Poule B",
+                "active",
+                "desimone",
+                "200000002",
+                "pool-2",
+            ),
+        )
+        self.assertEqual(
+            self.service.con.execute(
+                "SELECT COUNT(*) FROM championships WHERE external_id='200000002'"
+            ).fetchone()[0],
+            1,
+        )
 
     def test_team_insert_uses_parameters_and_preserves_apostrophe(self):
         team_id = self.service.updateOrCreateTeam(

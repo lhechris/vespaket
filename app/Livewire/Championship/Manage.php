@@ -4,16 +4,13 @@ namespace App\Livewire\Championship;
 
 use App\Models\Championship;
 use App\Models\Team;
-use App\Services\DesimoneService;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class Manage extends Component
 {
-    private const DESIMONE_CLUB_ID = 12374;
-
     #[Locked]
     public Team $team;
 
@@ -27,13 +24,7 @@ class Manage extends Component
     public string $pool = '';
     public string $source = 'desimone';
     public string $scorencoteamid = '';
-    public string $desimoneCompetitionId = '';
-    public string $desimonePouleId = '';
-    public string $desimoneTeamId = '';
-    public string $desimoneSelection = '';
-
-    #[Locked]
-    public array $desimoneTeams = [];
+    public string $championshipSelection = '';
 
     public function mount(Team $team, ?Championship $championship = null): void
     {
@@ -59,10 +50,7 @@ class Manage extends Component
                 : ($championshipTeam->source === 'desimone' ? 'desimone' : 'scorenco');
 
             if ($this->source === 'desimone') {
-                $this->desimoneCompetitionId = (string) $championship->external_id;
-                $this->desimoneTeamId = (string) $championshipTeam->external_id;
-                $this->loadDesimoneTeams();
-                $this->desimoneSelection = $this->desimoneCompetitionId;
+                $this->championshipSelection = (string) $championship->id;
             } else {
                 $this->scorencoteamid = $championshipTeam->external_id ?? '';
             }
@@ -71,61 +59,27 @@ class Manage extends Component
         }
     }
 
-    public function updatedSource(string $source): void
+    public function updatedChampionshipSelection(string $selection): void
     {
-        $this->desimoneTeams = [];
-        $this->desimoneSelection = '';
-        $this->desimoneCompetitionId = '';
-        $this->desimonePouleId = '';
-        $this->desimoneTeamId = '';
-
-        if ($source === 'desimone') {
-            $this->loadDesimoneTeams();
-        }
-    }
-
-    public function updatedDesimoneSelection(string $selection): void
-    {
-        $selectedTeam = collect($this->desimoneTeams)
-            ->firstWhere('poule_id', $selection);
-
-        if (! $selectedTeam) {
-            $this->desimoneCompetitionId = '';
-            $this->desimonePouleId = '';
-            $this->desimoneTeamId = '';
+        if ($selection === '') {
+            $this->name = '';
+            $this->season = '';
+            $this->category = '';
+            $this->division = '';
+            $this->pool = '';
 
             return;
         }
 
-        $competition = app(DesimoneService::class)->getCompetition($selectedTeam['competition_id'],$selectedTeam['poule_id']);
-        $pool = collect($competition['phases'] ?? [])
-            ->flatMap(fn (array $phase): array => $phase['poules'] ?? [])
-            ->firstWhere('id', $selectedTeam['poule_id']);
+        $championship = Championship::query()
+            ->where('source', 'desimone')
+            ->findOrFail($selection);
 
-        if (! $pool) {
-            throw new \UnexpectedValueException('La poule sélectionnée est absente de la réponse Desimone.');
-        }
-
-        $this->name = (string) ($competition['nom'] ?? $selectedTeam['name']);
-        $this->season = $this->currentSeason();
-        $this->category = (string) data_get($competition, 'categorie.code', '');
-        $this->division = (string) ($competition['code'] ?? '');
-        $this->pool = (string) ($pool['nom'] ?? '');
-        $this->desimoneCompetitionId = $selectedTeam['competition_id'];
-        $this->desimonePouleId = $selectedTeam['poule_id'];
-        $this->desimoneTeamId = $selectedTeam['engagement_id'];
-    }
-
-    private function loadDesimoneTeams(): void
-    {
-        $this->desimoneTeams = app(DesimoneService::class)->getTeams(self::DESIMONE_CLUB_ID);
-    }
-
-    private function currentSeason(): string
-    {
-        $year = now()->month >= 8 ? now()->year : now()->year - 1;
-
-        return $year.'-'.($year + 1);
+        $this->name = $championship->name;
+        $this->season = $championship->season;
+        $this->category = $championship->category ?? '';
+        $this->division = $championship->division ?? '';
+        $this->pool = $championship->pool ?? '';
     }
 
     public function save()
@@ -136,6 +90,8 @@ class Manage extends Component
             $this->championship ?? Championship::class
         );
 
+        $desimoneRequired = $this->source === 'desimone' ? 'required' : 'nullable';
+
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'season' => ['required', 'string', 'max:20'],
@@ -143,28 +99,62 @@ class Manage extends Component
             'division' => ['nullable', 'string', 'max:255'],
             'pool' => ['nullable', 'string', 'max:255'],
             'source' => ['required', 'in:scorenco,desimone'],
-            'scorencoteamid' => ['required_if:source,scorenco', 'nullable', 'string', 'max:255'],
-            'desimoneSelection' => ['required_if:source,desimone', 'nullable', 'string', 'max:255'],
+            'scorencoteamid' => [
+                $this->source === 'scorenco' ? 'required' : 'nullable',
+                'string',
+                'max:255',
+            ],
+            'championshipSelection' => [
+                $desimoneRequired,
+                'integer',
+                Rule::exists('championships', 'id')->where('source', 'desimone'),
+            ],
         ]);
 
-        $selectedDesimoneTeam = null;
         if ($validated['source'] === 'desimone') {
-            $selectedDesimoneTeam = collect(app(DesimoneService::class)->getTeams(self::DESIMONE_CLUB_ID))
-                ->firstWhere('poule_id', $validated['desimoneSelection']);
+            $selectedChampionship = Championship::query()
+                ->where('source', 'desimone')
+                ->findOrFail($validated['championshipSelection']);
+            $attributes = [
+                'name' => $validated['name'],
+                'season' => $validated['season'],
+                'category' => $validated['category'] ?: null,
+                'division' => $validated['division'] ?: null,
+                'pool' => $validated['pool'] ?: null,
+            ];
 
-            if (! $selectedDesimoneTeam) {
-                throw ValidationException::withMessages([
-                    'desimoneSelection' => 'Sélectionnez un championnat valide du club.',
-                ]);
-            }
+            DB::transaction(function () use ($selectedChampionship, $attributes): void {
+                if ($this->championship && $this->championship->id !== $selectedChampionship->id) {
+                    $this->championship->teams()
+                        ->where('team_id', $this->team->id)
+                        ->delete();
+                }
+
+                $selectedChampionship->update($attributes);
+
+                $championshipTeam = $selectedChampionship->teams()
+                    ->whereRaw('LOWER(name) LIKE ?', ['%'.strtolower(config('app.city')).'%'])
+                    ->first();
+
+                if ($championshipTeam) {
+                    $championshipTeam->team_id = $this->team->id;
+                } else {
+                    $championshipTeam = $selectedChampionship->teams()
+                        ->firstOrNew(['team_id' => $this->team->id]);
+                }
+
+                $championshipTeam->name = $this->team->name;
+                $championshipTeam->source = 'desimone';
+                $championshipTeam->save();
+            });
+
+            session()->flash('success', 'Enregistrement effectué et équipe associée au championnat.');
+
+            return $this->redirectRoute('championship.show', ['team' => $this->team]);
         }
 
-        DB::transaction(function () use ($validated, $selectedDesimoneTeam): void {
-            $externalTeamId = match ($validated['source']) {
-                'scorenco' => $validated['scorencoteamid'],
-                'desimone' => $selectedDesimoneTeam['engagement_id'],
-                default => null,
-            };
+        DB::transaction(function () use ($validated): void {
+            $externalTeamId = $validated['scorencoteamid'];
             $attributes = [
                 'name' => $validated['name'],
                 'season' => $validated['season'],
@@ -173,10 +163,6 @@ class Manage extends Component
                 'pool' => $validated['pool'] ?: null,
                 'source' => $validated['source']
             ];
-            if ($selectedDesimoneTeam) {
-                $attributes['external_id'] = $selectedDesimoneTeam['competition_id'];
-                $attributes['pool_external_id'] = $selectedDesimoneTeam['poule_id'];
-            }
 
             if ($this->championship) {
                 $this->championship->update($attributes);
@@ -212,7 +198,16 @@ class Manage extends Component
 
     public function render()
     {
-        return view('livewire.championship.manage')
+        $championships = Championship::query()
+            ->where('source', 'desimone')
+            ->orderByDesc('season')
+            ->orderBy('name')
+            ->orderBy('pool')
+            ->get();
+
+        return view('livewire.championship.manage', [
+            'championships' => $championships,
+        ])
             ->layout('layouts.app');
     }
 }

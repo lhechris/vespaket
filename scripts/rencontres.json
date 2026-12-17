@@ -1,0 +1,482 @@
+[
+    {
+        "id": "200000014981911",
+        "numero": "94207",
+        "numeroJournee": "1",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "AS LABARTHE SUR LEZE - 2",
+        "nomEquipe2": "UN. OL. DE PAMIERS - 2",
+        "date_rencontre": "2027-01-08T21: 00: 00"
+    },
+    {
+        "id": "200000014981912",
+        "numero": "94208",
+        "numeroJournee": "1",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "BASKET BRAX",
+        "nomEquipe2": "IE - CTC BAB'SS - 2",
+        "date_rencontre": "2027-01-08T21: 00: 00"
+    },
+    {
+        "id": "200000014981913",
+        "numero": "94209",
+        "numeroJournee": "1",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - BCLM - 3",
+        "nomEquipe2": "UNION SPORTIVE AUTERIVE - 1",
+        "date_rencontre": "2027-01-08T21: 00: 00"
+    },
+    {
+        "id": "200000014981920",
+        "numero": "94216",
+        "numeroJournee": "2",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - CTC BAB'SS - 2",
+        "nomEquipe2": "AS LABARTHE SUR LEZE - 2",
+        "date_rencontre": "2027-01-15T21: 00: 00"
+    },
+    {
+        "id": "200000014981921",
+        "numero": "94217",
+        "numeroJournee": "2",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UN. OL. DE PAMIERS - 2",
+        "nomEquipe2": "IE - BCLM - 3",
+        "date_rencontre": "2027-01-15T21: 00: 00"
+    },
+    {
+        "id": "200000014981922",
+        "numero": "94218",
+        "numeroJournee": "2",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UNION SPORTIVE AUTERIVE - 1",
+        "nomEquipe2": "BASKET BRAX",
+        "date_rencontre": "2027-01-15T21: 00: 00"
+    },
+    {
+        "id": "200000014981929",
+        "numero": "94225",
+        "numeroJournee": "3",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "BASKET BRAX",
+        "nomEquipe2": "IE - BCLM - 3",
+        "date_rencontre": "2027-01-29T21: 00: 00"
+    },
+    {
+        "id": "200000014981930",
+        "numero": "94226",
+        "numeroJournee": "3",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "AS LABARTHE SUR LEZE - 2",
+        "nomEquipe2": "UNION SPORTIVE AUTERIVE - 1",
+        "date_rencontre": "2027-01-29T21: 00: 00"
+    },
+    {
+        "id": "200000014981931",
+        "numero": "94227",
+        "numeroJournee": "3",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - CTC BAB'SS - 2",
+        "nomEquipe2": "UN. OL. DE PAMIERS - 2",
+        "date_rencontre": "2027-01-29T21: 00: 00"
+    },
+    {
+        "id": "200000014981938",
+        "numero": "94234",
+        "numeroJournee": "4",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - BCLM - 3",
+        "nomEquipe2": "AS LABARTHE SUR LEZE - 2",
+        "date_rencontre": "2027-02-26T21: 00: 00"
+    },
+    {
+        "id": "200000014981939",
+        "numero": "94235",
+        "numeroJournee": "4",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UN. OL. DE PAMIERS - 2",
+        "nomEquipe2": "BASKET BRAX",
+        "date_rencontre": "2027-02-26T21: 00: 00"
+    },
+    {
+        "id": "200000014981940",
+        "numero": "94236",
+        "numeroJournee": "4",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UNION SPORTIVE AUTERIVE - 1",
+        "nomEquipe2": "IE - CTC BAB'SS - 2",
+        "date_rencontre": "2027-02-26T21: 00: 00"
+    },
+    {
+        "id": "200000014981947",
+        "numero": "94243",
+        "numeroJournee": "5",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "AS LABARTHE SUR LEZE - 2",
+        "nomEquipe2": "BASKET BRAX",
+        "date_rencontre": "2027-03-05T21: 00: 00"
+    },
+    {
+        "id": "200000014981948",
+        "numero": "94244",
+        "numeroJournee": "5",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UN. OL. DE PAMIERS - 2",
+        "nomEquipe2": "UNION SPORTIVE AUTERIVE - 1",
+        "date_rencontre": "2027-03-05T21: 00: 00"
+    },
+    {
+        "id": "200000014981949",
+        "numero": "94245",
+        "numeroJournee": "5",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - CTC BAB'SS - 2",
+        "nomEquipe2": "IE - BCLM - 3",
+        "date_rencontre": "2027-03-05T21: 00: 00"
+    },
+    {
+        "id": "200000014981956",
+        "numero": "94252",
+        "numeroJournee": "6",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UN. OL. DE PAMIERS - 2",
+        "nomEquipe2": "AS LABARTHE SUR LEZE - 2",
+        "date_rencontre": "2027-03-12T21: 00: 00"
+    },
+    {
+        "id": "200000014981957",
+        "numero": "94253",
+        "numeroJournee": "6",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - CTC BAB'SS - 2",
+        "nomEquipe2": "BASKET BRAX",
+        "date_rencontre": "2027-03-12T21: 00: 00"
+    },
+    {
+        "id": "200000014981958",
+        "numero": "94254",
+        "numeroJournee": "6",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UNION SPORTIVE AUTERIVE - 1",
+        "nomEquipe2": "IE - BCLM - 3",
+        "date_rencontre": "2027-03-12T21: 00: 00"
+    },
+    {
+        "id": "200000014981965",
+        "numero": "94261",
+        "numeroJournee": "7",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "AS LABARTHE SUR LEZE - 2",
+        "nomEquipe2": "IE - CTC BAB'SS - 2",
+        "date_rencontre": "2027-03-19T21: 00: 00"
+    },
+    {
+        "id": "200000014981966",
+        "numero": "94262",
+        "numeroJournee": "7",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - BCLM - 3",
+        "nomEquipe2": "UN. OL. DE PAMIERS - 2",
+        "date_rencontre": "2027-03-19T21: 00: 00"
+    },
+    {
+        "id": "200000014981967",
+        "numero": "94263",
+        "numeroJournee": "7",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "BASKET BRAX",
+        "nomEquipe2": "UNION SPORTIVE AUTERIVE - 1",
+        "date_rencontre": "2027-03-19T21: 00: 00"
+    },
+    {
+        "id": "200000014981974",
+        "numero": "94270",
+        "numeroJournee": "8",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - BCLM - 3",
+        "nomEquipe2": "BASKET BRAX",
+        "date_rencontre": "2027-04-02T21: 00: 00"
+    },
+    {
+        "id": "200000014981975",
+        "numero": "94271",
+        "numeroJournee": "8",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UNION SPORTIVE AUTERIVE - 1",
+        "nomEquipe2": "AS LABARTHE SUR LEZE - 2",
+        "date_rencontre": "2027-04-02T21: 00: 00"
+    },
+    {
+        "id": "200000014981976",
+        "numero": "94272",
+        "numeroJournee": "8",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UN. OL. DE PAMIERS - 2",
+        "nomEquipe2": "IE - CTC BAB'SS - 2",
+        "date_rencontre": "2027-04-02T21: 00: 00"
+    },
+    {
+        "id": "200000014981983",
+        "numero": "94279",
+        "numeroJournee": "9",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "AS LABARTHE SUR LEZE - 2",
+        "nomEquipe2": "IE - BCLM - 3",
+        "date_rencontre": "2027-04-23T21: 00: 00"
+    },
+    {
+        "id": "200000014981984",
+        "numero": "94280",
+        "numeroJournee": "9",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "BASKET BRAX",
+        "nomEquipe2": "UN. OL. DE PAMIERS - 2",
+        "date_rencontre": "2027-04-23T21: 00: 00"
+    },
+    {
+        "id": "200000014981985",
+        "numero": "94281",
+        "numeroJournee": "9",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - CTC BAB'SS - 2",
+        "nomEquipe2": "UNION SPORTIVE AUTERIVE - 1",
+        "date_rencontre": "2027-04-23T21: 00: 00"
+    },
+    {
+        "id": "200000014981992",
+        "numero": "94288",
+        "numeroJournee": "10",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "BASKET BRAX",
+        "nomEquipe2": "AS LABARTHE SUR LEZE - 2",
+        "date_rencontre": "2027-04-30T21: 00: 00"
+    },
+    {
+        "id": "200000014981993",
+        "numero": "94289",
+        "numeroJournee": "10",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "UNION SPORTIVE AUTERIVE - 1",
+        "nomEquipe2": "UN. OL. DE PAMIERS - 2",
+        "date_rencontre": "2027-04-30T21: 00: 00"
+    },
+    {
+        "id": "200000014981994",
+        "numero": "94290",
+        "numeroJournee": "10",
+        "idPoule": "200000003068400",
+        "competitionId": {
+            "id": "200000002903838",
+            "competition_origine": "200000002897188"
+        },
+        "resultatEquipe1": "None",
+        "resultatEquipe2": "None",
+        "joue": 0,
+        "nomEquipe1": "IE - BCLM - 3",
+        "nomEquipe2": "IE - CTC BAB'SS - 2",
+        "date_rencontre": "2027-04-30T21: 00: 00"
+    }
+]

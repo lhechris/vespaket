@@ -79,6 +79,7 @@ class Index extends Component
     public function edit(int $id): void
     {
         $this->editingLicensee = Licensee::findOrFail($id);
+        $this->dispatch('licensee-form-edit');
     }
 
     public function refreshLicensees(): void

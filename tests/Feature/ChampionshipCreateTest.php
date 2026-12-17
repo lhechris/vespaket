@@ -7,7 +7,6 @@ use App\Models\Championship;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -54,50 +53,45 @@ class ChampionshipCreateTest extends TestCase
         ]);
     }
 
-    public function test_an_admin_can_create_a_desimone_championship_for_a_team(): void
+    public function test_an_admin_can_associate_a_team_with_an_existing_desimone_championship(): void
     {
         [, $team] = $this->createOwnedTeam();
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-
-        Http::fake([
-            'ffbb-api.desimone.fr/api/v1/club/12374/teams' => Http::response([
-                'teams' => [[
-                    'engagement_id' => '200000005357987',
-                    'team_number' => '2',
-                    'competition' => 'Départementale féminine U15 - Division 3',
-                    'competition_id' => '200000002898776',
-                    'poule_id' => '200000003063776',
-                ]],
-            ]),
-            'ffbb-api.desimone.fr/api/v1/competition/200000002898776' => Http::response([
-                'id' => '200000002898776',
-                'nom' => 'Départementale féminine U15 - Division 3',
-                'code' => 'DFU15-3',
-                'categorie' => ['code' => 'U15'],
-                'phases' => [[
-                    'poules' => [[
-                        'id' => '200000003063776',
-                        'nom' => 'Poule C',
-                    ]],
-                ]],
-            ]),
+        $championship = Championship::create([
+            'name' => 'Départementale féminine U15 - Division 3',
+            'season' => '2026-2027',
+            'category' => 'U15',
+            'division' => 'DFU15-3',
+            'pool' => 'Poule C',
+            'source' => 'desimone',
+            'external_id' => '200000002898776',
+            'pool_external_id' => '200000003063776',
         ]);
+
         Livewire::actingAs($admin)
             ->test(Manage::class, ['team' => $team])
-            ->set('source', 'desimone')
-            ->assertSet('desimoneTeams.0.engagement_id', '200000005357987')
-            ->set('desimoneSelection', '200000003063776')
-            ->assertSet('name', 'Départementale féminine U15 - Division 3')
-            ->assertSet('category', 'U15')
-            ->assertSet('division', 'DFU15-3')
-            ->assertSet('pool', 'Poule C')
+            ->assertSee($championship->name)
+            ->set('championshipSelection', (string) $championship->id)
+            ->assertSet('name', $championship->name)
+            ->assertSet('season', $championship->season)
+            ->assertSet('category', $championship->category)
+            ->assertSet('division', $championship->division)
+            ->assertSet('pool', $championship->pool)
+            ->set('name', 'Nouveau nom')
+            ->set('season', '2027-2028')
+            ->set('category', 'U16')
+            ->set('division', 'Division 4')
+            ->set('pool', 'Poule D')
             ->call('save')
             ->assertHasNoErrors();
 
-        $championship = Championship::query()->sole();
-
         $this->assertDatabaseHas('championships', [
             'id' => $championship->id,
+            'name' => 'Nouveau nom',
+            'season' => '2027-2028',
+            'category' => 'U16',
+            'division' => 'Division 4',
+            'pool' => 'Poule D',
             'source' => 'desimone',
             'external_id' => '200000002898776',
             'pool_external_id' => '200000003063776',
@@ -105,9 +99,42 @@ class ChampionshipCreateTest extends TestCase
         $this->assertDatabaseHas('championship_teams', [
             'championship_id' => $championship->id,
             'team_id' => $team->id,
+            'name' => $team->name,
             'source' => 'desimone',
-            'external_id' => '200000005357987',
         ]);
+        $this->assertDatabaseCount('championships', 1);
+    }
+
+    public function test_associating_a_desimone_championship_links_the_existing_labarthe_team(): void
+    {
+        [, $team] = $this->createOwnedTeam();
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $championship = Championship::create([
+            'name' => 'Départementale féminine U15 - Division 3',
+            'season' => '2026-2027',
+            'source' => 'desimone',
+        ]);
+        $existingChampionshipTeam = $championship->teams()->create([
+            'name' => 'AS LABARTHE U15',
+            'source' => 'desimone',
+            'external_id' => 'ffbb-team-123',
+        ]);
+
+        Livewire::actingAs($admin)
+            ->test(Manage::class, ['team' => $team])
+            ->set('championshipSelection', (string) $championship->id)
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('championship_teams', [
+            'id' => $existingChampionshipTeam->id,
+            'championship_id' => $championship->id,
+            'team_id' => $team->id,
+            'name' => $team->name,
+            'source' => 'desimone',
+            'external_id' => 'ffbb-team-123',
+        ]);
+        $this->assertDatabaseCount('championship_teams', 1);
     }
 
     public function test_championship_name_and_season_are_required(): void
@@ -117,6 +144,7 @@ class ChampionshipCreateTest extends TestCase
 
         Livewire::actingAs($admin)
             ->test(Manage::class, ['team' => $team])
+            ->set('source', 'scorenco')
             ->call('save')
             ->assertHasErrors(['name' => 'required', 'season' => 'required']);
 

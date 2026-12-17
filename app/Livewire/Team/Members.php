@@ -10,7 +10,6 @@ class Members extends Component
     public Team $team;
     public $players;
     public $coaches;
-    public $otms;
     public $owners;
     public $subs;
     public ?int $editingMemberId = null;
@@ -45,15 +44,6 @@ class Members extends Component
                     ->where('type',\App\Models\Member::TYPE_PLAYER)
                     ->whereActive(true)
                     ->get();
-
-        $this->otms = $this->team->members()
-                    ->with('licensee')
-                    ->withCount(['games as games_count' => function ($query) {
-                        $query->where('game_member.selected', 1);
-                    }])
-                    ->where('type',\App\Models\Member::TYPE_OTM)
-                    ->whereActive(true)
-                    ->get();    
 
         $this->subs = $this->team->members()
                     ->with('licensee')

@@ -33,6 +33,13 @@ class Game extends Model
             ->withTimestamps();
     }
 
+    public function cmembers()
+    {
+        return $this->belongsToMany(Cmember::class)
+            ->withPivot('availability', 'selected')
+            ->withTimestamps();
+    }
+
     public function memberOptions()
     {
         return $this->hasMany(GameMemberOption::class);

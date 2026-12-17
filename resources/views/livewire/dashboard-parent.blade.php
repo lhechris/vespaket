@@ -32,12 +32,12 @@
             @forelse($licensee->combined as $entry)
                 @php($activity = $entry['activity'])
                 @php($member = $entry['member'])
-                @if($activity instanceof \App\Models\Event && (!$member->isotm()))
+                @if($activity instanceof \App\Models\Event)
                 <livewire:event.card 
                     :event="$activity" :member="$member"
                     :key="'event-'.$member->id.'-'.$activity->id"
                 ></livewire:event.card>                
-                @elseif($activity instanceof \App\Models\Game && (!$member->isotm() || $activity->isDomicile()))
+                @elseif($activity instanceof \App\Models\Game && ($activity->isDomicile()))
                 <livewire:game.card 
                     :game="$activity"
                     :member="$member"

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Licensee;
 
+use App\Models\Cmember;
 use App\Models\Licensee;
 use App\Models\Member;
 use App\Models\Team;
@@ -17,8 +18,12 @@ class Form extends Component
     private const ROLES = [
         Member::TYPE_PLAYER => 'vespaket.player',
         Member::TYPE_COACH => 'vespaket.coach',
-        Member::TYPE_OTM => 'vespaket.otm',
         Member::TYPE_SUB => 'vespaket.sub',
+    ];
+
+    private const CLUB_ROLES = [
+        Cmember::ROLE_OTM => 'OTM',
+        Cmember::ROLE_REFEREE => 'Arbitre',
     ];
 
     public ?Licensee $licensee = null;
@@ -31,12 +36,22 @@ class Form extends Component
 
     public array $teamAssignments = [];
 
+    public array $clubRoles = [];
+
     public function mount(?Licensee $licensee = null): void
     {
         $this->licensee = $licensee;
         $this->firstname = $licensee?->firstname ?? '';
         $this->name = $licensee?->name ?? '';
         $this->licence = $licensee?->licence ?? '';
+        $this->clubRoles = array_fill_keys(array_keys(self::CLUB_ROLES), false);
+        if ($licensee) {
+            foreach ($licensee->cmembers()->where('active', true)->get() as $cmember) {
+                if (array_key_exists($cmember->role, self::CLUB_ROLES)) {
+                    $this->clubRoles[$cmember->role] = true;
+                }
+            }
+        }
         $this->loadTeamAssignments();
     }
 
@@ -109,6 +124,8 @@ class Form extends Component
             'firstname' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'licence' => ['nullable', 'string', 'max:255'],
+            'clubRoles' => ['required', 'array:'.implode(',', array_keys(self::CLUB_ROLES))],
+            'clubRoles.*' => ['boolean'],
             'teamAssignments' => ['array'],
             'teamAssignments.*' => ['array:team_id,roles'],
             'teamAssignments.*.team_id' => ['required', 'integer', Rule::in($teams->modelKeys()), 'distinct'],
@@ -125,11 +142,16 @@ class Form extends Component
                 $desiredRoles[$teamId][$role] = in_array($assignment['roles'][$role] ?? false, [true, 1, '1'], true);
             }
         }
+        $desiredClubRoles = [];
+        foreach (array_keys(self::CLUB_ROLES) as $role) {
+            $desiredClubRoles[$role] = in_array($validated['clubRoles'][$role] ?? false, [true, 1, '1'], true);
+        }
 
+        unset($validated['clubRoles']);
         unset($validated['teamAssignments']);
         $wasUpdate = $this->licensee !== null;
 
-        DB::transaction(function () use ($validated, $teams, $desiredRoles): void {
+        DB::transaction(function () use ($validated, $teams, $desiredRoles, $desiredClubRoles): void {
             if ($this->licensee) {
                 $this->licensee->update($validated);
             } else {
@@ -137,14 +159,40 @@ class Form extends Component
             }
 
             $this->syncTeamAssignments($this->licensee, $teams, $desiredRoles);
+            $this->syncClubRoles($this->licensee, $desiredClubRoles);
         });
 
         session()->flash('success', $wasUpdate ? 'Licencié modifié.' : 'Licencié créé.');
         $this->dispatch('licensee-saved');
 
-        $this->reset('firstname', 'name', 'licence');
+        $this->reset('firstname', 'name', 'licence', 'clubRoles');
+        $this->clubRoles = array_fill_keys(array_keys(self::CLUB_ROLES), false);
         $this->licensee = null;
         $this->teamAssignments = [];
+    }
+
+    private function syncClubRoles(Licensee $licensee, array $desiredRoles): void
+    {
+        $cmembers = $licensee->cmembers()->get();
+
+        foreach ($desiredRoles as $role => $selected) {
+            $matchingMembers = $cmembers->where('role', $role)->values();
+            $cmember = $matchingMembers->first();
+
+            if ($selected && ! $cmember) {
+                $licensee->cmembers()->create([
+                    'role' => $role,
+                    'active' => true,
+                ]);
+                continue;
+            }
+
+            foreach ($matchingMembers as $index => $matchingMember) {
+                $matchingMember->update([
+                    'active' => $selected && $index === 0,
+                ]);
+            }
+        }
     }
 
     private function syncTeamAssignments(Licensee $licensee, Collection $teams, array $desiredRoles): void
@@ -270,6 +318,7 @@ class Form extends Component
         return view('livewire.licensee.form', [
             'teams' => $this->availableTeams(),
             'roles' => self::ROLES,
+            'clubRoleOptions' => self::CLUB_ROLES,
         ]);
     }
 }

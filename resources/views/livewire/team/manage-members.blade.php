@@ -38,10 +38,9 @@
                 @foreach([
                     \App\Models\Member::TYPE_PLAYER => __('vespaket.player'),
                     \App\Models\Member::TYPE_COACH => __('vespaket.coach'),
-                    \App\Models\Member::TYPE_OTM => __('vespaket.otm'),
                     \App\Models\Member::TYPE_SUB => __('vespaket.sub'),
                 ] as $role => $label)
-                    @unless($licensee->members->contains(fn ($member) => $member->type === $role && $member->team->id === $team->id))
+                    @unless($licensee->members->contains(fn ($member) => $member->type === $role && $member->team?->id === $team->id))
                         <button wire:click="addLicenseeMember({{ $licensee->id }}, '{{ $role }}')"
                             type="button"
                             class="bg-green-500 text-white px-2 py-1">

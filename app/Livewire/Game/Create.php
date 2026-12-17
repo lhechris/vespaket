@@ -35,9 +35,9 @@ class Create extends Component
             'date' => "required",
             'team_home'  => 'required',
             'team_away'  => 'required',
-            'rendezvous' => 'string',
-            'score_home' => 'integer',
-            'score_away' => 'integer']);
+            'rendezvous' => 'string|nullable',
+            'score_home' => 'integer|nullable',
+            'score_away' => 'integer|nullable']);
 
         $game = Game::create([
             'team_id' => $this->team->id,
@@ -56,9 +56,7 @@ class Create extends Component
         foreach ($this->team->players as $player) {
             $game->members()->attach($player->id);
         }
-        foreach ($this->team->otms as $otm) {
-            $game->members()->attach($otm->id);
-        }
+
         foreach ($this->team->subs as $player) {
             $game->members()->attach($player->id,["called"=>false]);
         }

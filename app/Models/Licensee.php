@@ -23,4 +23,9 @@ class Licensee extends Model
     {
         return $this->hasMany(Member::class);
     }
+
+    public function cmembers(): HasMany
+    {
+        return $this->hasMany(Cmember::class);
+    }
 }

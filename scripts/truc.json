@@ -1,0 +1,3576 @@
+{
+    "id": "200000002901179",
+    "nom": "BRASSAGES REGIONAUX PYRENEES - U18M",
+    "sexe": "M",
+    "saison": "1037",
+    "code": "BPU18M",
+    "typeCompetition": "PLAT",
+    "liveStat": 0,
+    "competition_origine": "200000002901179",
+    "competition_origine_nom": "BRASSAGES REGIONAUX PYRENEES - U18M",
+    "publicationInternet": "AFF",
+    "categorie": {
+        "code": "U18",
+        "ordre": 7
+    },
+    "typeCompetitionGenerique": None,
+    "logo": None,
+    "id_competition_pere": None,
+    "poules": [
+        {
+            "id": "200000003062413",
+            "nom": "Poule A"
+        }
+    ],
+    "phases": [
+        {
+            "id": "200000002901179",
+            "nom": "BRASSAGES REGIONAUX PYRENEES - U18M",
+            "liveStat": 0,
+            "phase_code": "P1",
+            "poules": [
+                {
+                    "id": "200000003062413",
+                    "nom": "Poule A",
+                    "rencontres": [
+                        {
+                            "id": "200000014839796",
+                            "numero": "1",
+                            "numeroJournee": "1",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "67",
+                            "resultatEquipe2": "51",
+                            "joue": 1,
+                            "nomEquipe1": "BASKET CLUB LAVAUR",
+                            "nomEquipe2": "MONTASTRUC BASKET CLUB",
+                            "date_rencontre": "2026-10-03T18: 15: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "e924753a-ee2e-4833-83d6-7d77dfb623a1"
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "fb5c0076-3a28-40ee-baea-e416dddfea56"
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BASKET CLUB LAVAUR",
+                                "id": "200000005393001",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "MONTASTRUC BASKET CLUB",
+                                "id": "200000005393025",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7422",
+                                "numero": "238114001",
+                                "libelle": "SALLE DES CLAUZADES N1",
+                                "libelle2": "ANCIENNE SALLE",
+                                "adresse": "Route de Caraman",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "81500",
+                                    "libelle": "LAVAUR"
+                                },
+                                "cartographie": {
+                                    "latitude": 43.66799,
+                                    "longitude": 1.80624
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "VIAULES",
+                                        "prenom": "Francois'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "RENOLEAU",
+                                        "prenom": "Laurent'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839797",
+                            "numero": "2",
+                            "numeroJournee": "2",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "111",
+                            "resultatEquipe2": "17",
+                            "joue": 1,
+                            "nomEquipe1": "COQUELICOT LEZATOIS",
+                            "nomEquipe2": "RACING PORTET BASKET",
+                            "date_rencontre": "2026-10-03T10: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "0e1bbc8e-995f-4308-a0f4-e9158d4b738c"
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "6e12477d-f27d-4571-a352-4c49c6423132'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "COQUELICOT LEZATOIS",
+                                "id": "200000005393009",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "RACING PORTET BASKET",
+                                "id": "200000005393022",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002673739",
+                                "numero": "230916702",
+                                "libelle": "SALLE GEORGES PEDOUSSAUT",
+                                "libelle2": "",
+                                "adresse": "ROUTE DE CASTAGNAC",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "09210",
+                                    "libelle": "LEZAT-SUR-LEZE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.24668,
+                                    "longitude": 1.34309
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "GODEFROY",
+                                        "prenom": "Phileas'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "CLARAC",
+                                        "prenom": "Benoit'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "BARBERO",
+                                        "prenom": "Marc'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839798",
+                            "numero": "3",
+                            "numeroJournee": "3",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "83",
+                            "resultatEquipe2": "100",
+                            "joue": 1,
+                            "nomEquipe1": "RODEZ BASKET AVEYRON",
+                            "nomEquipe2": "TOULOUSE METROPOLE BASKET - 1",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "ae8ea669-c93c-40c6-a5b2-ebef7932e0ff'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": None
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "RODEZ BASKET AVEYRON",
+                                "id": "200000005393031",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "TOULOUSE METROPOLE BASKET",
+                                "id": "200000005393030",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "94001037204",
+                                "numero": "231220207",
+                                "libelle": "GYMNASE GINETTE MAZEL",
+                                "libelle2": "Espace Vallon des Sports",
+                                "adresse": "Chemin de l'Auterne",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "12000",
+                                    "libelle": "RODEZ'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.35577,
+                                    "longitude": 2.5663
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "HAUTCOLAS",
+                                        "prenom": "Audrey'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Aide marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "BOUSQUET",
+                                        "prenom": "Nathalie'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "BUCHET",
+                                        "prenom": "Christine'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DE ZERBI",
+                                        "prenom": "Antoine'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "HOUPLAIN",
+                                        "prenom": "Cantien'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839799",
+                            "numero": "4",
+                            "numeroJournee": "4",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "55",
+                            "resultatEquipe2": "72",
+                            "joue": 1,
+                            "nomEquipe1": "IE - VALENCE CONDOM GERS BASKET",
+                            "nomEquipe2": "SAINT LYS OLYMPIQUE BASKET",
+                            "date_rencontre": "2026-10-04T11: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "ce4789f9-e0f1-426c-a550-17710ebd7cd9'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "IE - VALENCE CONDOM GERS BASKET",
+                                "id": "200000005392993",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "SAINT LYS OLYMPIQUE BASKET",
+                                "id": "200000005393020",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7378",
+                                "numero": "233245901",
+                                "libelle": "SALLE JACQUES BAURENS",
+                                "libelle2": "",
+                                "adresse": "Place des Arènes",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "32310",
+                                    "libelle": "VALENCE-SUR-BAISE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.87554,
+                                    "longitude": 0.38772
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "CHAHID",
+                                        "prenom": "Ayoub'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "LEROY",
+                                        "prenom": "Christel'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DESGUIN",
+                                        "prenom": "Isabel'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839800",
+                            "numero": "5",
+                            "numeroJournee": "5",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "62",
+                            "resultatEquipe2": "116",
+                            "joue": 1,
+                            "nomEquipe1": "MAZERES BASKET CLUB",
+                            "nomEquipe2": "BASKET CLUB OSSUNOIS",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "5c8533f0-d496-4c5d-9622-d5c4913bd267'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "MAZERES BASKET CLUB",
+                                "id": "200000005393010",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "BASKET CLUB OSSUNOIS",
+                                "id": "200000005392995",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002673817",
+                                "numero": "230918502",
+                                "libelle": "COMPLEXE SPORTIF DU COULOUMIER",
+                                "libelle2": "",
+                                "adresse": "CHEMIN DU COULOUMIER",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "09270",
+                                    "libelle": "MAZERES'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.24476,
+                                    "longitude": 1.67521
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "EVERS",
+                                        "prenom": "Leovigild'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DE MONTE",
+                                        "prenom": "Johan'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "PATAU",
+                                        "prenom": "Perrine'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "POSSETTO",
+                                        "prenom": "Michel'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839801",
+                            "numero": "6",
+                            "numeroJournee": "6",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "148",
+                            "resultatEquipe2": "39",
+                            "joue": 1,
+                            "nomEquipe1": "SEMEAC OLYMPIQUE - 1",
+                            "nomEquipe2": "TARBES UNION BASKET 65 - 2",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "1d75708f-7341-44b4-860c-f767c0ce28cb'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "d9fe52b1-582d-490d-b9fa-01ec6ef06946'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "SEMEAC OLYMPIQUE",
+                                "id": "200000005392997",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "TARBES UNION BASKET 65",
+                                "id": "200000005392996",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002673542",
+                                "numero": "236541704",
+                                "libelle": "GYMNASE MULTISPORTS",
+                                "libelle2": "",
+                                "adresse": "IMPASSE DES DERNIERS FRANCS",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "65600",
+                                    "libelle": "SEMEAC'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.22961,
+                                    "longitude": 0.10514
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "JOANDET-PERAUT",
+                                        "prenom": "Yann'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "BEAUME",
+                                        "prenom": "Clement'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "FOURCADE",
+                                        "prenom": "David'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "DEEMIN",
+                                        "prenom": "Edwin'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839802",
+                            "numero": "7",
+                            "numeroJournee": "7",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "78",
+                            "resultatEquipe2": "71",
+                            "joue": 1,
+                            "nomEquipe1": "MONTAUBAN BASKET CLUB",
+                            "nomEquipe2": "IE - TOAC BASKET - 2",
+                            "date_rencontre": "2026-10-03T14: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "63f29ac0-0810-49e7-b578-2acbabb06c43'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "02175814-01ac-441c-a86a-2f4a9b80b1e0'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "MONTAUBAN BASKET CLUB",
+                                "id": "200000005393007",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - TOAC BASKET",
+                                "id": "200000005393013",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "1000000514",
+                                "numero": "238212109",
+                                "libelle": "SALLE MULTISPORTS",
+                                "libelle2": "Stade Georges Pompidou",
+                                "adresse": "49 RUE DU RAMIEROU",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "82000",
+                                    "libelle": "MONTAUBAN'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.01268,
+                                    "longitude": 1.37509
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "CALLOT",
+                                        "prenom": "Philippe'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "LE CLEZIO",
+                                        "prenom": "Nadège'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DEBLOIS",
+                                        "prenom": "Dominique'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "AZEHAF",
+                                        "prenom": "Sife-dine'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839803",
+                            "numero": "8",
+                            "numeroJournee": "8",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "109",
+                            "resultatEquipe2": "42",
+                            "joue": 1,
+                            "nomEquipe1": "J.S.C BASKET",
+                            "nomEquipe2": "IE - AUCH BASKET CLUB",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "a6cb4e86-6ffb-43c0-baf3-7f3de8247adc'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "edb9bd22-a74e-41a2-89cc-3d57eea50196'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "J.S.C BASKET",
+                                "id": "200000005393019",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - AUCH BASKET CLUB",
+                                "id": "200000005392992",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7292",
+                                "numero": "233115701",
+                                "libelle": "GYMNASE JEAN BOUIN",
+                                "libelle2": "",
+                                "adresse": "Rue du STADE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31270",
+                                    "libelle": "CUGNAUX'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.54026,
+                                    "longitude": 1.35117
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "LAFONT",
+                                        "prenom": "Nathalie'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "CASTEL",
+                                        "prenom": "Vincent'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "CARTERET",
+                                        "prenom": "Remi'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "VALENTIN",
+                                        "prenom": "Pascale'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839804",
+                            "numero": "9",
+                            "numeroJournee": "9",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "92",
+                            "resultatEquipe2": "62",
+                            "joue": 1,
+                            "nomEquipe1": "LAUNAGUET BASKET CLUB",
+                            "nomEquipe2": "BASKET CLUB LEGUEVINOIS - 1",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "95a7fe90-8d6d-4501-a70e-7b2dd99bd780'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "LAUNAGUET BASKET CLUB",
+                                "id": "200000005393029",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "BASKET CLUB LEGUEVINOIS",
+                                "id": "200000005393026",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002673174",
+                                "numero": "233128202",
+                                "libelle": "GYMNASE LA PALANQUE",
+                                "libelle2": "",
+                                "adresse": "Chemin de la Palanque",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31140",
+                                    "libelle": "LAUNAGUET'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.66655,
+                                    "longitude": 1.45822
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DARQUE",
+                                        "prenom": "Laetitia'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "ISSARTELLE ROBERT",
+                                        "prenom": "Arnaud'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DEZES",
+                                        "prenom": "Yoan'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "LEHOUX-CERQUEIRA",
+                                        "prenom": "Guilhem'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839805",
+                            "numero": "10",
+                            "numeroJournee": "10",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "116",
+                            "resultatEquipe2": "39",
+                            "joue": 1,
+                            "nomEquipe1": "IE - CTC BAB'SS",
+                            "nomEquipe2": "CASTRES BASKET CLUB",
+                            "date_rencontre": "2026-10-04T14: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "870ae725-61c5-4f5b-9d0f-3894034203b2'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "4101d657-8657-46c8-90ea-1faa0a2ed656'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "IE - CTC BAB'SS",
+                                "id": "200000005393014",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "CASTRES BASKET CLUB",
+                                "id": "200000005393000",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7432",
+                                "numero": "238127101",
+                                "libelle": "SALLE MICHEL LOBIT",
+                                "libelle2": "",
+                                "adresse": "Chemin de la Messale",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "81370",
+                                    "libelle": "SAINT-SULPICE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.77406,
+                                    "longitude": 1.68039
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "DREUIL",
+                                        "prenom": "Lilou'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "ASSEMAT",
+                                        "prenom": "Celine'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "DONNART",
+                                        "prenom": "Corentin'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839806",
+                            "numero": "11",
+                            "numeroJournee": "11",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "65",
+                            "resultatEquipe2": "67",
+                            "joue": 1,
+                            "nomEquipe1": "STADE TOULOUSAIN BASKETBALL - 2",
+                            "nomEquipe2": "E.S. TOULOUSE CASSELARDIT",
+                            "date_rencontre": "2026-10-03T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "496cffd9-6fe5-4f2f-b947-4dde89ed8604'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "07963b10-7b9d-4527-b5e3-022592c2d213'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "TOULOUSE BASKETBALL CLUB",
+                                "id": "200000005393028",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "E.S. TOULOUSE CASSELARDIT",
+                                "id": "200000005393011",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7331",
+                                "numero": "233155502",
+                                "libelle": "COMPLEXE LEO LAGRANGE - salle Al",
+                                "libelle2": "Salle Omnisports Alice Milliat",
+                                "adresse": "54 Rue des 7 Troubadours",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31000",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.60755,
+                                    "longitude": 1.45468
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "FAURE",
+                                        "prenom": "Theo'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "GALHARAGUE",
+                                        "prenom": "Caroline'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839807",
+                            "numero": "12",
+                            "numeroJournee": "12",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "49",
+                            "resultatEquipe2": "63",
+                            "joue": 1,
+                            "nomEquipe1": "ALBI BASKET 81",
+                            "nomEquipe2": "MOISSAC CASTELSARRASIN BB",
+                            "date_rencontre": "2026-10-03T15: 45: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "5158f7b9-3436-4cc4-a53b-a9b0fc1778cf'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "b4388b53-a868-4b25-89c7-b1c35adf1c48'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "ALBI BASKET 81",
+                                "id": "200000005393002",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "MOISSAC CASTELSARRASIN BB",
+                                "id": "200000005393006",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002674211",
+                                "numero": "238100408",
+                                "libelle": "GYMNASE CHAMPOLLION",
+                                "libelle2": "",
+                                "adresse": "RUE DE LA POUDRIERE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "81000",
+                                    "libelle": "ALBI'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.91735,
+                                    "longitude": 2.13351
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014839808",
+                            "numero": "13",
+                            "numeroJournee": "13",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "70",
+                            "resultatEquipe2": "52",
+                            "joue": 1,
+                            "nomEquipe1": "IE - OLEMPS DRUELLE BASKET - 2",
+                            "nomEquipe2": "UNION SPORTIVE CARMAUX",
+                            "date_rencontre": "2026-10-04T15: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "086b840f-2374-4ca2-ae98-17ec6b4c6614'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "5fe0cdb0-84b0-48f0-bccc-337e6d92c421'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "IE - OLEMPS DRUELLE BASKET",
+                                "id": "200000005393033",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "UNION SPORTIVE CARMAUX",
+                                "id": "200000005392999",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7258",
+                                "numero": "231219901",
+                                "libelle": "GYMNASE ANDRE JARLAN",
+                                "libelle2": "",
+                                "adresse": "Espace André Jarlan",
+                                "adresseComplement": "La Peyrade",
+                                "commune": {
+                                    "codePostal": "12390",
+                                    "libelle": "RIGNAC'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.40707,
+                                    "longitude": 2.28922
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "CAYSSIALS",
+                                        "prenom": "Ingrid'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "HOUMADI",
+                                        "prenom": "Hakim'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "CREYSSELS",
+                                        "prenom": "Fabrice'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "PEYRAL",
+                                        "prenom": "Mael'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839809",
+                            "numero": "14",
+                            "numeroJournee": "14",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "66",
+                            "resultatEquipe2": "55",
+                            "joue": 1,
+                            "nomEquipe1": "SA CAUSSADE",
+                            "nomEquipe2": "MARTIEL VILLENEUVE VILLEFRANCHE BASKETBALL 12",
+                            "date_rencontre": "2026-10-03T16: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "9a751b84-c9bc-4178-8929-29e9aef1adbb'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "d4d116bf-4219-40d8-a4b2-9e2cdadb1e99'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "SA CAUSSADE",
+                                "id": "200000005393005",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "MARTIEL VILLENEUVE VILLEFRANCHE BASKETBALL 12",
+                                "id": "200000005393032",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7439",
+                                "numero": "238203701",
+                                "libelle": "GYMNASE MUNICIPAL",
+                                "libelle2": "René Bargues",
+                                "adresse": "Rue Jean Moulin",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "82300",
+                                    "libelle": "CAUSSADE'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.15329,
+                                    "longitude": 1.53331
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "HAMZAOUI",
+                                        "prenom": "Yassine'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "GOUBEAU",
+                                        "prenom": "Roxane'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "KARGANOVIC",
+                                        "prenom": "Anastasia'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839810",
+                            "numero": "15",
+                            "numeroJournee": "15",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "100",
+                            "resultatEquipe2": "49",
+                            "joue": 1,
+                            "nomEquipe1": "BASKET CLUB QUINT FONSEGRIVES",
+                            "nomEquipe2": "Entente TARN WEST BASKET",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "5ba4443a-8b7a-4147-b700-f35b6f345c98'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "a9c7a6ee-7e48-4861-84b1-49ec7e25cafe'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BASKET CLUB QUINT FONSEGRIVES",
+                                "id": "200000005393024",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "Entente TARN WEST BASKET",
+                                "id": "200000005393003",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7317",
+                                "numero": "233144501",
+                                "libelle": "COMPLEXE PATRICK PEPI",
+                                "libelle2": "",
+                                "adresse": "Rue des COTEAUX",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31130",
+                                    "libelle": "QUINT'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.58534,
+                                    "longitude": 1.53281
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "BOCCALETTI",
+                                        "prenom": "Sandrine'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "BESSEYRE",
+                                        "prenom": "Tom'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "GARDIN",
+                                        "prenom": "Yannick'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "RIOUX",
+                                        "prenom": "Philippe'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839811",
+                            "numero": "16",
+                            "numeroJournee": "16",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "87",
+                            "resultatEquipe2": "77",
+                            "joue": 1,
+                            "nomEquipe1": "ABB CORNEBARRIEU",
+                            "nomEquipe2": "AS LABARTHE SUR LEZE",
+                            "date_rencontre": "2026-10-03T13: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "26e86a49-f522-44be-9c11-c3546ae55b68'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "f4910dc9-f13f-473c-8465-31a3a3794734'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "ABB CORNEBARRIEU",
+                                "id": "200000005393017",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "AS LABARTHE SUR LEZE",
+                                "id": "200000005393023",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "27001070808",
+                                "numero": "233106904",
+                                "libelle": "GYMNASE SAINT-EXUPERY",
+                                "libelle2": "Gymnase du Lycée Polyvalent",
+                                "adresse": "Rue Georges SAND",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31700",
+                                    "libelle": "BLAGNAC'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.65166,
+                                    "longitude": 1.37224
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "CLAVEL",
+                                        "prenom": "Jean-luc'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "LAFFON",
+                                        "prenom": "Maeva'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "HIVER",
+                                        "prenom": "David'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "DAOUI",
+                                        "prenom": "Nacer'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839812",
+                            "numero": "17",
+                            "numeroJournee": "17",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "55",
+                            "resultatEquipe2": "88",
+                            "joue": 1,
+                            "nomEquipe1": "IE - NOE CARBONNE BASKET - 2",
+                            "nomEquipe2": "SEMEAC OLYMPIQUE - 2",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "0b2d9e79-fa4d-4669-bfda-4ca0993d21b8'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "1d75708f-7341-44b4-860c-f767c0ce28cb'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "IE - NOE CARBONNE BASKET",
+                                "id": "200000005393021",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "SEMEAC OLYMPIQUE",
+                                "id": "200000005392998",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7312",
+                                "numero": "233139901",
+                                "libelle": "SALLE POLYVALENTE",
+                                "libelle2": "",
+                                "adresse": "156 Route de TOULOUSE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31410",
+                                    "libelle": "NOE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.35581,
+                                    "longitude": 1.27425
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "LE GUILLOU",
+                                        "prenom": "Annaig'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "SIADOUX",
+                                        "prenom": "Christine'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "MERCIER",
+                                        "prenom": "Valentin'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "BREGENT",
+                                        "prenom": "Erwan'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839813",
+                            "numero": "18",
+                            "numeroJournee": "18",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "70",
+                            "resultatEquipe2": "76",
+                            "joue": 1,
+                            "nomEquipe1": "ASTRO BASKET CLUB - 1",
+                            "nomEquipe2": "UN. OL. DE PAMIERS",
+                            "date_rencontre": "2026-10-03T17: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "23e5d3aa-8ed0-4d43-88c6-739ac3debc15'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "883c0033-03fc-4a65-be2c-8f9a88a72cc3'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "ASTRO BASKET CLUB",
+                                "id": "200000005393012",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "UN. OL. DE PAMIERS",
+                                "id": "200000005393008",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7347",
+                                "numero": "233155518",
+                                "libelle": "GYMNASE LYCEE TOULOUSE LAUTREC",
+                                "libelle2": "",
+                                "adresse": "26 Impasse BARTHE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31200",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.62811,
+                                    "longitude": 1.43897
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "SOULIER",
+                                        "prenom": "Quentin'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "N'GUESSAN",
+                                        "prenom": "Charles'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839814",
+                            "numero": "19",
+                            "numeroJournee": "19",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "109",
+                            "resultatEquipe2": "115",
+                            "joue": 1,
+                            "nomEquipe1": "FENOUILLET BASKET CLUB - 1",
+                            "nomEquipe2": "US BASKET L'ISLE JOURDAIN",
+                            "date_rencontre": "2026-10-04T14: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": None
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "FENOUILLET BASKET CLUB",
+                                "id": "200000005393027",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "US BASKET L'ISLE JOURDAIN",
+                                "id": "200000005392994",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "4000000001",
+                                "numero": "233118201",
+                                "libelle": "HALLE DES SPORTS CLAUDE CORNAC",
+                                "libelle2": "GYMNASE DU COLLEGE",
+                                "adresse": "Rue PIQUEPEYRE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31150",
+                                    "libelle": "FENOUILLET'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.68742,
+                                    "longitude": 1.38643
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "GRIMAUD",
+                                        "prenom": "Perrine'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "ROUSSEAU",
+                                        "prenom": "Lucie'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Aide marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "FERREIRA",
+                                        "prenom": "Allyah'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "LAFAGE",
+                                        "prenom": "Nina'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "REDON",
+                                        "prenom": "Rachel'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839815",
+                            "numero": "20",
+                            "numeroJournee": "20",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "75",
+                            "resultatEquipe2": "61",
+                            "joue": 1,
+                            "nomEquipe1": "U.S. COLOMIERS BASKET - 1",
+                            "nomEquipe2": "BLAGNAC BASKET CLUB",
+                            "date_rencontre": "2026-10-04T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "91575abf-bae2-439c-bb0e-dd70a7c665bc'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": None
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "U.S. COLOMIERS BASKET",
+                                "id": "200000005393018",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "BLAGNAC BASKET CLUB",
+                                "id": "200000005393015",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "403001008870",
+                                "numero": "233114907",
+                                "libelle": "GYMNASE RENE PIQUEMAL N1",
+                                "libelle2": "SALLE PRINCIPALE",
+                                "adresse": "15 Rue Alfred de Vigny",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31770",
+                                    "libelle": "COLOMIERS'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.6153,
+                                    "longitude": 1.30766
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "BESINAU",
+                                        "prenom": "Elodie'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "EL GUENOUNI",
+                                        "prenom": "Saad'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "MARYNUS",
+                                        "prenom": "Lucas'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014839816",
+                            "numero": "21",
+                            "numeroJournee": "21",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "51",
+                            "resultatEquipe2": "119",
+                            "joue": 1,
+                            "nomEquipe1": "CAHORSAUZET BASKET - 2",
+                            "nomEquipe2": "BRUGUIERES BASKET CLUB",
+                            "date_rencontre": "2026-10-04T16: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "5c18b1a5-2d1f-4b16-a749-8f17bfd9cb3f'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": None
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "CAHORSAUZET BASKET",
+                                "id": "200000005393004",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "BRUGUIERES BASKET CLUB",
+                                "id": "200000005393016",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7392",
+                                "numero": "234630101",
+                                "libelle": "LE CHAUDRON",
+                                "libelle2": "",
+                                "adresse": "PLACE DU CHAUDRON",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "46140",
+                                    "libelle": "SAUZET'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.41763,
+                                    "longitude": 1.25377
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Marqueur'
+                                    },
+                                    "officiel": {
+                                        "nom": "ALBAGNAC",
+                                        "prenom": "Mathis'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Chronometreur'
+                                    },
+                                    "officiel": {
+                                        "nom": "RAKOTO ALANE",
+                                        "prenom": "François'
+                                    }
+                                },
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "BOSSUET",
+                                        "prenom": "Sylvain'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014852838",
+                            "numero": "22",
+                            "numeroJournee": "22",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "99",
+                            "resultatEquipe2": "118",
+                            "joue": 1,
+                            "nomEquipe1": "BASKET CLUB OSSUNOIS",
+                            "nomEquipe2": "SEMEAC OLYMPIQUE - 1",
+                            "date_rencontre": "2026-10-11T11: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "5c8533f0-d496-4c5d-9622-d5c4913bd267'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "1d75708f-7341-44b4-860c-f767c0ce28cb'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BASKET CLUB OSSUNOIS",
+                                "id": "200000005392995",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "SEMEAC OLYMPIQUE",
+                                "id": "200000005392997",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7400",
+                                "numero": "236534401",
+                                "libelle": "SALLE POLYVALENTE",
+                                "libelle2": "",
+                                "adresse": "Rue Voltaire",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "65380",
+                                    "libelle": "OSSUN'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.1869,
+                                    "longitude": -0.02173
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852839",
+                            "numero": "23",
+                            "numeroJournee": "23",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "78",
+                            "resultatEquipe2": "58",
+                            "joue": 1,
+                            "nomEquipe1": "BASKET CLUB LAVAUR",
+                            "nomEquipe2": "MONTAUBAN BASKET CLUB",
+                            "date_rencontre": "2026-10-10T12: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "e924753a-ee2e-4833-83d6-7d77dfb623a1'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "63f29ac0-0810-49e7-b578-2acbabb06c43'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BASKET CLUB LAVAUR",
+                                "id": "200000005393001",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "MONTAUBAN BASKET CLUB",
+                                "id": "200000005393007",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7422",
+                                "numero": "238114001",
+                                "libelle": "SALLE DES CLAUZADES N1",
+                                "libelle2": "ANCIENNE SALLE",
+                                "adresse": "Route de Caraman",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "81500",
+                                    "libelle": "LAVAUR'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.66799,
+                                    "longitude": 1.80624
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852840",
+                            "numero": "24",
+                            "numeroJournee": "24",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "72",
+                            "resultatEquipe2": "89",
+                            "joue": 1,
+                            "nomEquipe1": "SA CAUSSADE",
+                            "nomEquipe2": "IE - CTC BAB'SS",
+                            "date_rencontre": "2026-10-10T16: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "9a751b84-c9bc-4178-8929-29e9aef1adbb'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "870ae725-61c5-4f5b-9d0f-3894034203b2'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "SA CAUSSADE",
+                                "id": "200000005393005",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - CTC BAB'SS",
+                                "id": "200000005393014",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7439",
+                                "numero": "238203701",
+                                "libelle": "GYMNASE MUNICIPAL",
+                                "libelle2": "René Bargues",
+                                "adresse": "Rue Jean Moulin",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "82300",
+                                    "libelle": "CAUSSADE'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.15329,
+                                    "longitude": 1.53331
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852841",
+                            "numero": "25",
+                            "numeroJournee": "25",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "172",
+                            "resultatEquipe2": "23",
+                            "joue": 1,
+                            "nomEquipe1": "LAUNAGUET BASKET CLUB",
+                            "nomEquipe2": "MOISSAC CASTELSARRASIN BB",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "b4388b53-a868-4b25-89c7-b1c35adf1c48'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "LAUNAGUET BASKET CLUB",
+                                "id": "200000005393029",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "MOISSAC CASTELSARRASIN BB",
+                                "id": "200000005393006",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002673174",
+                                "numero": "233128202",
+                                "libelle": "GYMNASE LA PALANQUE",
+                                "libelle2": "",
+                                "adresse": "Chemin de la Palanque",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31140",
+                                    "libelle": "LAUNAGUET'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.66655,
+                                    "longitude": 1.45822
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852842",
+                            "numero": "26",
+                            "numeroJournee": "26",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "66",
+                            "resultatEquipe2": "113",
+                            "joue": 1,
+                            "nomEquipe1": "US BASKET L'ISLE JOURDAIN",
+                            "nomEquipe2": "SEMEAC OLYMPIQUE - 2",
+                            "date_rencontre": "2026-10-11T15: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "1d75708f-7341-44b4-860c-f767c0ce28cb'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "US BASKET L'ISLE JOURDAIN",
+                                "id": "200000005392994",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "SEMEAC OLYMPIQUE",
+                                "id": "200000005392998",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "1000000129",
+                                "numero": "233216002",
+                                "libelle": "HALLE DES SPORTS",
+                                "libelle2": "",
+                                "adresse": "Avenue du Courde",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "32600",
+                                    "libelle": "ISLE-JOURDAIN'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.61085,
+                                    "longitude": 1.08824
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852843",
+                            "numero": "27",
+                            "numeroJournee": "27",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "49",
+                            "resultatEquipe2": "50",
+                            "joue": 1,
+                            "nomEquipe1": "J.S.C BASKET",
+                            "nomEquipe2": "COQUELICOT LEZATOIS",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "a6cb4e86-6ffb-43c0-baf3-7f3de8247adc'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "0e1bbc8e-995f-4308-a0f4-e9158d4b738c'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "J.S.C BASKET",
+                                "id": "200000005393019",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "COQUELICOT LEZATOIS",
+                                "id": "200000005393009",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7292",
+                                "numero": "233115701",
+                                "libelle": "GYMNASE JEAN BOUIN",
+                                "libelle2": "",
+                                "adresse": "Rue du STADE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31270",
+                                    "libelle": "CUGNAUX'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.54026,
+                                    "longitude": 1.35117
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852844",
+                            "numero": "28",
+                            "numeroJournee": "28",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "72",
+                            "resultatEquipe2": "78",
+                            "joue": 1,
+                            "nomEquipe1": "UN. OL. DE PAMIERS",
+                            "nomEquipe2": "U.S. COLOMIERS BASKET - 1",
+                            "date_rencontre": "2026-10-10T18: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "883c0033-03fc-4a65-be2c-8f9a88a72cc3'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "91575abf-bae2-439c-bb0e-dd70a7c665bc'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "UN. OL. DE PAMIERS",
+                                "id": "200000005393008",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "U.S. COLOMIERS BASKET",
+                                "id": "200000005393018",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7236",
+                                "numero": "230922502",
+                                "libelle": "SALLE PAULIN PALMADE",
+                                "libelle2": "",
+                                "adresse": "8 avenue de la Rijole ZA de Pic",
+                                "adresseComplement": " ",
+                                "commune": {
+                                    "codePostal": "09100",
+                                    "libelle": "PAMIERS'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.1194,
+                                    "longitude": 1.62187
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852845",
+                            "numero": "29",
+                            "numeroJournee": "29",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "74",
+                            "resultatEquipe2": "75",
+                            "joue": 1,
+                            "nomEquipe1": "E.S. TOULOUSE CASSELARDIT",
+                            "nomEquipe2": "SAINT LYS OLYMPIQUE BASKET",
+                            "date_rencontre": "2026-10-11T12: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "07963b10-7b9d-4527-b5e3-022592c2d213'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "ce4789f9-e0f1-426c-a550-17710ebd7cd9'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "E.S. TOULOUSE CASSELARDIT",
+                                "id": "200000005393011",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "SAINT LYS OLYMPIQUE BASKET",
+                                "id": "200000005393020",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7336",
+                                "numero": "233155507",
+                                "libelle": "GYMNASE MARCEL CERDAN",
+                                "libelle2": "",
+                                "adresse": "7 Chemin de la Cépière",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31100",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.58546,
+                                    "longitude": 1.39914
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852846",
+                            "numero": "30",
+                            "numeroJournee": "30",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "81",
+                            "resultatEquipe2": "92",
+                            "joue": 1,
+                            "nomEquipe1": "BRUGUIERES BASKET CLUB",
+                            "nomEquipe2": "BASKET CLUB QUINT FONSEGRIVES",
+                            "date_rencontre": "2026-10-11T15: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "5ba4443a-8b7a-4147-b700-f35b6f345c98'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BRUGUIERES BASKET CLUB",
+                                "id": "200000005393016",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "BASKET CLUB QUINT FONSEGRIVES",
+                                "id": "200000005393024",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7279",
+                                "numero": "233109101",
+                                "libelle": "GYMNASE RENE ALBUS BLEU",
+                                "libelle2": "",
+                                "adresse": "8 allée Pierre de COURBERTIN",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31150",
+                                    "libelle": "BRUGUIERES'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.72011,
+                                    "longitude": 1.41298
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Officiel de Table de Marque'
+                                    },
+                                    "officiel": {
+                                        "nom": "JOUVIN",
+                                        "prenom": "Laurence'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014852847",
+                            "numero": "31",
+                            "numeroJournee": "31",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "50",
+                            "resultatEquipe2": "60",
+                            "joue": 1,
+                            "nomEquipe1": "TOULOUSE METROPOLE BASKET - 1",
+                            "nomEquipe2": "ABB CORNEBARRIEU",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "26e86a49-f522-44be-9c11-c3546ae55b68'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "TOULOUSE METROPOLE BASKET",
+                                "id": "200000005393030",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "ABB CORNEBARRIEU",
+                                "id": "200000005393017",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7335",
+                                "numero": "233155506",
+                                "libelle": "GYMNASE CES JEAN MOULIN",
+                                "libelle2": "",
+                                "adresse": "7 Avenue des Ecoles Jules Julien",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31400",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.57469,
+                                    "longitude": 1.45479
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852850",
+                            "numero": "32",
+                            "numeroJournee": "32",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "52",
+                            "resultatEquipe2": "38",
+                            "joue": 1,
+                            "nomEquipe1": "ABB CORNEBARRIEU",
+                            "nomEquipe2": "IE - OLEMPS DRUELLE BASKET - 2",
+                            "date_rencontre": "2026-10-11T14: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "26e86a49-f522-44be-9c11-c3546ae55b68'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "086b840f-2374-4ca2-ae98-17ec6b4c6614'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "ABB CORNEBARRIEU",
+                                "id": "200000005393017",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - OLEMPS DRUELLE BASKET",
+                                "id": "200000005393033",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7335",
+                                "numero": "233155506",
+                                "libelle": "GYMNASE CES JEAN MOULIN",
+                                "libelle2": "",
+                                "adresse": "7 Avenue des Ecoles Jules Julien",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31400",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.57469,
+                                    "longitude": 1.45479
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852855",
+                            "numero": "33",
+                            "numeroJournee": "33",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "86",
+                            "resultatEquipe2": "58",
+                            "joue": 1,
+                            "nomEquipe1": "TOULOUSE METROPOLE BASKET - 1",
+                            "nomEquipe2": "IE - OLEMPS DRUELLE BASKET - 2",
+                            "date_rencontre": "2026-10-11T16: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "086b840f-2374-4ca2-ae98-17ec6b4c6614'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "TOULOUSE METROPOLE BASKET",
+                                "id": "200000005393030",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - OLEMPS DRUELLE BASKET",
+                                "id": "200000005393033",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7335",
+                                "numero": "233155506",
+                                "libelle": "GYMNASE CES JEAN MOULIN",
+                                "libelle2": "",
+                                "adresse": "7 Avenue des Ecoles Jules Julien",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31400",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.57469,
+                                    "longitude": 1.45479
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852863",
+                            "numero": "34",
+                            "numeroJournee": "34",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "78",
+                            "resultatEquipe2": "85",
+                            "joue": 1,
+                            "nomEquipe1": "FENOUILLET BASKET CLUB - 1",
+                            "nomEquipe2": "IE - VALENCE CONDOM GERS BASKET",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": None
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "FENOUILLET BASKET CLUB",
+                                "id": "200000005393027",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - VALENCE CONDOM GERS BASKET",
+                                "id": "200000005392993",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "4000000001",
+                                "numero": "233118201",
+                                "libelle": "HALLE DES SPORTS CLAUDE CORNAC",
+                                "libelle2": "GYMNASE DU COLLEGE",
+                                "adresse": "Rue PIQUEPEYRE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31150",
+                                    "libelle": "FENOUILLET'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.68742,
+                                    "longitude": 1.38643
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852866",
+                            "numero": "35",
+                            "numeroJournee": "35",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "32",
+                            "resultatEquipe2": "110",
+                            "joue": 1,
+                            "nomEquipe1": "ALBI BASKET 81",
+                            "nomEquipe2": "RODEZ BASKET AVEYRON",
+                            "date_rencontre": "2026-10-11T16: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "5158f7b9-3436-4cc4-a53b-a9b0fc1778cf'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "ae8ea669-c93c-40c6-a5b2-ebef7932e0ff'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "ALBI BASKET 81",
+                                "id": "200000005393002",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "RODEZ BASKET AVEYRON",
+                                "id": "200000005393031",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002675437",
+                                "numero": "8100405",
+                                "libelle": "Gymnase de l'Ecole des Mines",
+                                "libelle2": "",
+                                "adresse": "28 allée des sciences",
+                                "adresseComplement": "Campus Jarlard",
+                                "commune": {
+                                    "codePostal": "81000",
+                                    "libelle": "ALBI'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.92196,
+                                    "longitude": 2.17807
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852868",
+                            "numero": "36",
+                            "numeroJournee": "36",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "112",
+                            "resultatEquipe2": "34",
+                            "joue": 1,
+                            "nomEquipe1": "BASKET CLUB LEGUEVINOIS - 1",
+                            "nomEquipe2": "IE - AUCH BASKET CLUB",
+                            "date_rencontre": "2026-10-10T15: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "95a7fe90-8d6d-4501-a70e-7b2dd99bd780'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "edb9bd22-a74e-41a2-89cc-3d57eea50196'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BASKET CLUB LEGUEVINOIS",
+                                "id": "200000005393026",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - AUCH BASKET CLUB",
+                                "id": "200000005392992",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "1000000401",
+                                "numero": "233129101",
+                                "libelle": "GYMNASE LES PINS VERTS",
+                                "libelle2": "",
+                                "adresse": "Route de la SALVETAT",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31490",
+                                    "libelle": "LEGUEVIN'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.56665,
+                                    "longitude": 1.22221
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852869",
+                            "numero": "37",
+                            "numeroJournee": "37",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "111",
+                            "resultatEquipe2": "66",
+                            "joue": 1,
+                            "nomEquipe1": "MONTASTRUC BASKET CLUB",
+                            "nomEquipe2": "CASTRES BASKET CLUB",
+                            "date_rencontre": "2026-10-10T15: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "fb5c0076-3a28-40ee-baea-e416dddfea56'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "4101d657-8657-46c8-90ea-1faa0a2ed656'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "MONTASTRUC BASKET CLUB",
+                                "id": "200000005393025",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "CASTRES BASKET CLUB",
+                                "id": "200000005393000",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "200000002674189",
+                                "numero": "233135803",
+                                "libelle": "SALLE LE FUR",
+                                "libelle2": "Espace Simone VEIL",
+                                "adresse": "René DELMAS",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31380",
+                                    "libelle": "MONTASTRUC-LA-CONSEILLERE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.72483,
+                                    "longitude": 1.58145
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852870",
+                            "numero": "38",
+                            "numeroJournee": "38",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "71",
+                            "resultatEquipe2": "67",
+                            "joue": 1,
+                            "nomEquipe1": "ASTRO BASKET CLUB - 1",
+                            "nomEquipe2": "Entente TARN WEST BASKET",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "23e5d3aa-8ed0-4d43-88c6-739ac3debc15'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "a9c7a6ee-7e48-4861-84b1-49ec7e25cafe'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "ASTRO BASKET CLUB",
+                                "id": "200000005393012",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "Entente TARN WEST BASKET",
+                                "id": "200000005393003",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7347",
+                                "numero": "233155518",
+                                "libelle": "GYMNASE LYCEE TOULOUSE LAUTREC",
+                                "libelle2": "",
+                                "adresse": "26 Impasse BARTHE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31200",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.62811,
+                                    "longitude": 1.43897
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852871",
+                            "numero": "39",
+                            "numeroJournee": "39",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "158",
+                            "resultatEquipe2": "55",
+                            "joue": 1,
+                            "nomEquipe1": "IE - TOAC BASKET - 2",
+                            "nomEquipe2": "CAHORSAUZET BASKET - 2",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "02175814-01ac-441c-a86a-2f4a9b80b1e0'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "5c18b1a5-2d1f-4b16-a749-8f17bfd9cb3f'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "IE - TOAC BASKET",
+                                "id": "200000005393013",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "CAHORSAUZET BASKET",
+                                "id": "200000005393004",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7332",
+                                "numero": "233155503",
+                                "libelle": "SALLE E. DEWOITINE",
+                                "libelle2": "C.S. CE AIRBUS",
+                                "adresse": "20 CHEMIN DE GARRIC",
+                                "adresseComplement": " ",
+                                "commune": {
+                                    "codePostal": "31200",
+                                    "libelle": "TOULOUSE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.62128,
+                                    "longitude": 1.40842
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852872",
+                            "numero": "40",
+                            "numeroJournee": "40",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "84",
+                            "resultatEquipe2": "71",
+                            "joue": 1,
+                            "nomEquipe1": "MARTIEL VILLENEUVE VILLEFRANCHE BASKETBALL 12",
+                            "nomEquipe2": "UNION SPORTIVE CARMAUX",
+                            "date_rencontre": "2026-10-10T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "d4d116bf-4219-40d8-a4b2-9e2cdadb1e99'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "5fe0cdb0-84b0-48f0-bccc-337e6d92c421'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "MARTIEL VILLENEUVE VILLEFRANCHE BASKETBALL 12",
+                                "id": "200000005393032",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "UNION SPORTIVE CARMAUX",
+                                "id": "200000005392999",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7265",
+                                "numero": "231230002",
+                                "libelle": "GYMNASE MUNICIPAL - ROBERT FABRE",
+                                "libelle2": "Nouvelle SALLE",
+                                "adresse": "Le Tricot - Rue Emile Borel",
+                                "adresseComplement": "Le Tricot",
+                                "commune": {
+                                    "codePostal": "12200",
+                                    "libelle": "VILLEFRANCHE-DE-ROUERGUE'
+                                },
+                                "cartographie": {
+                                    "latitude": 44.357,
+                                    "longitude": 2.03348
+                                }
+                            },
+                            "officiels": [
+                                {
+                                    "ordre": 1,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "ESPINASSE",
+                                        "prenom": "Elie'
+                                    }
+                                },
+                                {
+                                    "ordre": 2,
+                                    "fonction": {
+                                        "libelle": "Arbitre'
+                                    },
+                                    "officiel": {
+                                        "nom": "ESPINASSE",
+                                        "prenom": "Jean Jacques'
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "200000014852873",
+                            "numero": "41",
+                            "numeroJournee": "41",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "49",
+                            "resultatEquipe2": "67",
+                            "joue": 1,
+                            "nomEquipe1": "TARBES UNION BASKET 65 - 2",
+                            "nomEquipe2": "IE - NOE CARBONNE BASKET - 2",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "d9fe52b1-582d-490d-b9fa-01ec6ef06946'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "0b2d9e79-fa4d-4669-bfda-4ca0993d21b8'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "TARBES UNION BASKET 65",
+                                "id": "200000005392996",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "IE - NOE CARBONNE BASKET",
+                                "id": "200000005393021",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7404",
+                                "numero": "236544003",
+                                "libelle": "GYMNASE MASSEY",
+                                "libelle2": "",
+                                "adresse": "13 Rue Clarac",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "65000",
+                                    "libelle": "TARBES'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.23855,
+                                    "longitude": 0.07282
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852874",
+                            "numero": "42",
+                            "numeroJournee": "42",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "76",
+                            "resultatEquipe2": "66",
+                            "joue": 1,
+                            "nomEquipe1": "AS LABARTHE SUR LEZE",
+                            "nomEquipe2": "MAZERES BASKET CLUB",
+                            "date_rencontre": "2026-10-10T14: 45: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "f4910dc9-f13f-473c-8465-31a3a3794734'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": None
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "AS LABARTHE SUR LEZE",
+                                "id": "200000005393023",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "MAZERES BASKET CLUB",
+                                "id": "200000005393010",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7299",
+                                "numero": "233124801",
+                                "libelle": "HALLE DES SPORTS",
+                                "libelle2": "",
+                                "adresse": "PLACE  FOURNIL",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31860",
+                                    "libelle": "LABARTHE-SUR-LEZE'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.45303,
+                                    "longitude": 1.39592
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852875",
+                            "numero": "43",
+                            "numeroJournee": "43",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "30",
+                            "resultatEquipe2": "33",
+                            "joue": 1,
+                            "nomEquipe1": "BLAGNAC BASKET CLUB",
+                            "nomEquipe2": "TOULOUSE BASKETBALL CLUB - 2",
+                            "date_rencontre": "2026-10-11T13: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "496cffd9-6fe5-4f2f-b947-4dde89ed8604'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BLAGNAC BASKET CLUB",
+                                "id": "200000005393015",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "TOULOUSE BASKETBALL CLUB",
+                                "id": "200000005393028",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7274",
+                                "numero": "233106901",
+                                "libelle": "GYMNASE MERMOZ",
+                                "libelle2": "",
+                                "adresse": "99 CHEMIN D'AUSSONNE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31700",
+                                    "libelle": "BLAGNAC'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.64514,
+                                    "longitude": 1.38099
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852876",
+                            "numero": "44",
+                            "numeroJournee": "44",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "70",
+                            "resultatEquipe2": "37",
+                            "joue": 1,
+                            "nomEquipe1": "TOULOUSE BASKETBALL CLUB - 2",
+                            "nomEquipe2": "RACING PORTET BASKET",
+                            "date_rencontre": "2026-10-11T14: 30: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": {
+                                    "id": "496cffd9-6fe5-4f2f-b947-4dde89ed8604'
+                                }
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "6e12477d-f27d-4571-a352-4c49c6423132'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "TOULOUSE BASKETBALL CLUB",
+                                "id": "200000005393028",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "RACING PORTET BASKET",
+                                "id": "200000005393022",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7274",
+                                "numero": "233106901",
+                                "libelle": "GYMNASE MERMOZ",
+                                "libelle2": "",
+                                "adresse": "99 CHEMIN D'AUSSONNE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31700",
+                                    "libelle": "BLAGNAC'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.64514,
+                                    "longitude": 1.38099
+                                }
+                            },
+                            "officiels": []
+                        },
+                        {
+                            "id": "200000014852877",
+                            "numero": "45",
+                            "numeroJournee": "45",
+                            "idPoule": "200000003062413",
+                            "competitionId": "200000002901179",
+                            "resultatEquipe1": "59",
+                            "resultatEquipe2": "39",
+                            "joue": 1,
+                            "nomEquipe1": "BLAGNAC BASKET CLUB",
+                            "nomEquipe2": "RACING PORTET BASKET",
+                            "date_rencontre": "2026-10-11T16: 00: 00",
+                            "idOrganismeEquipe1": {
+                                "logo": None
+                            },
+                            "idOrganismeEquipe2": {
+                                "logo": {
+                                    "id": "6e12477d-f27d-4571-a352-4c49c6423132'
+                                }
+                            },
+                            "gsId": None,
+                            "idEngagementEquipe1": {
+                                "nom": "BLAGNAC BASKET CLUB",
+                                "id": "200000005393015",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "idEngagementEquipe2": {
+                                "nom": "RACING PORTET BASKET",
+                                "id": "200000005393022",
+                                "nomOfficiel": "",
+                                "nomUsuel": "",
+                                "codeAbrege": "",
+                                "logo": None
+                            },
+                            "salle": {
+                                "id": "7274",
+                                "numero": "233106901",
+                                "libelle": "GYMNASE MERMOZ",
+                                "libelle2": "",
+                                "adresse": "99 CHEMIN D'AUSSONNE",
+                                "adresseComplement": "",
+                                "commune": {
+                                    "codePostal": "31700",
+                                    "libelle": "BLAGNAC'
+                                },
+                                "cartographie": {
+                                    "latitude": 43.64514,
+                                    "longitude": 1.38099
+                                }
+                            },
+                            "officiels": []
+                        }
+                    ],
+                    "engagements": [
+                        {
+                            "id": "200000005392992",
+                            "idOrganisme": {
+                                "id": "12388'
+                            }
+                        },
+                        {
+                            "id": "200000005392993",
+                            "idOrganisme": {
+                                "id": "12413'
+                            }
+                        },
+                        {
+                            "id": "200000005392994",
+                            "idOrganisme": {
+                                "id": "12429'
+                            }
+                        },
+                        {
+                            "id": "200000005392995",
+                            "idOrganisme": {
+                                "id": "12450'
+                            }
+                        },
+                        {
+                            "id": "200000005392996",
+                            "idOrganisme": {
+                                "id": "12451'
+                            }
+                        },
+                        {
+                            "id": "200000005392997",
+                            "idOrganisme": {
+                                "id": "12453'
+                            }
+                        },
+                        {
+                            "id": "200000005392998",
+                            "idOrganisme": {
+                                "id": "12453'
+                            }
+                        },
+                        {
+                            "id": "200000005392999",
+                            "idOrganisme": {
+                                "id": "12476'
+                            }
+                        },
+                        {
+                            "id": "200000005393000",
+                            "idOrganisme": {
+                                "id": "12477'
+                            }
+                        },
+                        {
+                            "id": "200000005393001",
+                            "idOrganisme": {
+                                "id": "12481'
+                            }
+                        },
+                        {
+                            "id": "200000005393002",
+                            "idOrganisme": {
+                                "id": "12494'
+                            }
+                        },
+                        {
+                            "id": "200000005393003",
+                            "idOrganisme": {
+                                "id": "200000002679133'
+                            }
+                        },
+                        {
+                            "id": "200000005393004",
+                            "idOrganisme": {
+                                "id": "12432'
+                            }
+                        },
+                        {
+                            "id": "200000005393005",
+                            "idOrganisme": {
+                                "id": "12501'
+                            }
+                        },
+                        {
+                            "id": "200000005393006",
+                            "idOrganisme": {
+                                "id": "12504'
+                            }
+                        },
+                        {
+                            "id": "200000005393007",
+                            "idOrganisme": {
+                                "id": "12505'
+                            }
+                        },
+                        {
+                            "id": "200000005393008",
+                            "idOrganisme": {
+                                "id": "12266'
+                            }
+                        },
+                        {
+                            "id": "200000005393009",
+                            "idOrganisme": {
+                                "id": "12264'
+                            }
+                        },
+                        {
+                            "id": "200000005393010",
+                            "idOrganisme": {
+                                "id": "200000002674559'
+                            }
+                        },
+                        {
+                            "id": "200000005393011",
+                            "idOrganisme": {
+                                "id": "12308'
+                            }
+                        },
+                        {
+                            "id": "200000005393012",
+                            "idOrganisme": {
+                                "id": "403001000140'
+                            }
+                        },
+                        {
+                            "id": "200000005393013",
+                            "idOrganisme": {
+                                "id": "12312'
+                            }
+                        },
+                        {
+                            "id": "200000005393014",
+                            "idOrganisme": {
+                                "id": "12317'
+                            }
+                        },
+                        {
+                            "id": "200000005393015",
+                            "idOrganisme": {
+                                "id": "12318'
+                            }
+                        },
+                        {
+                            "id": "200000005393016",
+                            "idOrganisme": {
+                                "id": "12320'
+                            }
+                        },
+                        {
+                            "id": "200000005393017",
+                            "idOrganisme": {
+                                "id": "12322'
+                            }
+                        },
+                        {
+                            "id": "200000005393018",
+                            "idOrganisme": {
+                                "id": "12324'
+                            }
+                        },
+                        {
+                            "id": "200000005393019",
+                            "idOrganisme": {
+                                "id": "12325'
+                            }
+                        },
+                        {
+                            "id": "200000005393020",
+                            "idOrganisme": {
+                                "id": "12341'
+                            }
+                        },
+                        {
+                            "id": "200000005393021",
+                            "idOrganisme": {
+                                "id": "12357'
+                            }
+                        },
+                        {
+                            "id": "200000005393022",
+                            "idOrganisme": {
+                                "id": "12373'
+                            }
+                        },
+                        {
+                            "id": "200000005393023",
+                            "idOrganisme": {
+                                "id": "12374'
+                            }
+                        },
+                        {
+                            "id": "200000005393024",
+                            "idOrganisme": {
+                                "id": "12376'
+                            }
+                        },
+                        {
+                            "id": "200000005393025",
+                            "idOrganisme": {
+                                "id": "406001009275'
+                            }
+                        },
+                        {
+                            "id": "200000005393026",
+                            "idOrganisme": {
+                                "id": "12380'
+                            }
+                        },
+                        {
+                            "id": "200000005393027",
+                            "idOrganisme": {
+                                "id": "407000000655'
+                            }
+                        },
+                        {
+                            "id": "200000005393028",
+                            "idOrganisme": {
+                                "id": "408001009352'
+                            }
+                        },
+                        {
+                            "id": "200000005393029",
+                            "idOrganisme": {
+                                "id": "404001008930'
+                            }
+                        },
+                        {
+                            "id": "200000005393030",
+                            "idOrganisme": {
+                                "id": "405001018666'
+                            }
+                        },
+                        {
+                            "id": "200000005393031",
+                            "idOrganisme": {
+                                "id": "200000002676781'
+                            }
+                        },
+                        {
+                            "id": "200000005393032",
+                            "idOrganisme": {
+                                "id": "12283'
+                            }
+                        },
+                        {
+                            "id": "200000005393033",
+                            "idOrganisme": {
+                                "id": "200000002679052'
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

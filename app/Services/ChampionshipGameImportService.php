@@ -96,9 +96,6 @@ class ChampionshipGameImportService
                 foreach ($team->players as $player) {
                     $game->members()->attach($player->id);
                 }
-                foreach ($team->otms as $otm) {
-                    $game->members()->attach($otm->id);
-                }
                 foreach ($team->subs as $player) {
                     $game->members()->attach($player->id,["called"=>false]);
                 }

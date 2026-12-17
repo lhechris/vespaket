@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('members', function (Blueprint $table) {
             $table->id();
-            $table->string('type'); // player, coach, otm
+            $table->string('type'); // player, coach, sub
             $table->foreignId('team_id')->nullable()->constrained()->nullOnDelete();
             $table->integer('numero')->nullable();
             $table->boolean('active')->default(true);

@@ -245,41 +245,7 @@
     <div class="flex flex-col lg:flex-row gap-4">
         <div>
             <h2>{{ __('vespaket.otm') }}</h2>
-            @if(count($otms)>0)
-            <table class="w-full text-sm text-left rtl:text-right text-body text-yellow-400 max-w-lg">
-                <thead class="bg-black border-b border-default">
-                    <tr>
-                        <th scope="col" class="px-2 sm:px-6 py-3 font-bold">{{ __('vespaket.first_name') }}</th>
-                        <th scope="col" class="px-2 sm:px-6 py-3 font-bold">{{ __('vespaket.availability') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($otms as $member)
-                    <tr class="odd:bg-gray-700 even:bg-gray-800 border-b border-default">
-                        <td class="px-2 sm:px-6 py-4">{{ $member->licensee->firstname }}</td>
-                        <td class="px-2 sm:px-6 py-4 text-black">
-                            <button wire:click="setAvailability({{ $member->id }}, 'yes')"
-                                class="px-1 py-1 rounded {{ $member->pivot->availability === 'yes' ? 'bg-green-500 text-white' : 'bg-gray-200' }}">
-                                ✔️​
-                            </button>
 
-                            <button wire:click="setAvailability({{ $member->id }}, 'no')"
-                                class="px-1 py-1 rounded {{ $member->pivot->availability === 'no' ? 'bg-red-500 text-white' : 'bg-gray-200' }}">
-                            ❌​
-                            </button>
-
-                            <button wire:click="setAvailability({{ $member->id }}, 'maybe')"
-                                class="px-1 py-1 rounded {{ $member->pivot->availability === 'maybe' ? 'bg-yellow-400' : 'bg-gray-200' }}">
-                                ❓
-                            </button>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            @else
-            {{ __('vespaket.no_otm') }}
-            @endif
         </div>        
     </div>
     @endif

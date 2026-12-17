@@ -7,12 +7,12 @@
     <form wire:submit="save" class="bg-white p-4 rounded-xl shadow space-y-3">
 
         <div>
-            <x-input-label for="team_home" :value="__('vespaket.title')" />
+            <x-input-label for="team_home" :value="__('vespaket.team_home')" />
             <x-text-input wire:model="team_home" id="team_home" name="team_home" type="text" class="mt-1 block w-full" required autofocus autocomplete="Locaux" />
             <x-input-error class="mt-2" :messages="$errors->get('team_home')" />
         </div>
         <div>
-            <x-input-label for="team_away" :value="__('vespaket.title')" />
+            <x-input-label for="team_away" :value="__('vespaket.team_away')" />
             <x-text-input wire:model="team_away" id="team_away" name="team_away" type="text" class="mt-1 block w-full" required autofocus autocomplete="Visiteurs" />
             <x-input-error class="mt-2" :messages="$errors->get('team_away')" />
         </div>
@@ -47,9 +47,14 @@
         </div>
 
         <div>
-            <x-input-label for="score" :value="__('vespaket.score')" />
-            <x-text-input wire:model="score" id="score" name="score" type="text" class="mt-1 block w-full" autofocus autocomplete="score" />
-            <x-input-error class="mt-2" :messages="$errors->get('score')" />
+            <x-input-label for="score" :value="__('vespaket.score_home')" />
+            <x-text-input wire:model="score_home" id="score_home" name="score_home" type="text" class="mt-1 block w-full" autofocus autocomplete="score" />
+            <x-input-error class="mt-2" :messages="$errors->get('score_home')" />
+        </div>
+        <div>
+            <x-input-label for="score" :value="__('vespaket.score_away')" />
+            <x-text-input wire:model="score_away" id="score_home" name="score_away" type="text" class="mt-1 block w-full" autofocus autocomplete="score" />
+            <x-input-error class="mt-2" :messages="$errors->get('score_away')" />
         </div>
 
         <div>

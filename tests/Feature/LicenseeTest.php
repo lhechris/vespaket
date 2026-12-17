@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Livewire\Licensee\Form;
 use App\Livewire\Licensee\Index;
 use App\Livewire\Team\ManageMembers;
+use App\Models\Cmember;
 use App\Models\Event;
 use App\Models\Game;
 use App\Models\Licensee;
@@ -66,6 +67,19 @@ class LicenseeTest extends TestCase
             ->assertDontSee('Camille Martin');
 
         $this->assertDatabaseMissing('licensees', ['id' => $matching->id]);
+    }
+
+    public function test_editing_a_licensee_dispatches_an_event_to_scroll_to_the_form(): void
+    {
+        $licensee = Licensee::create([
+            'firstname' => 'Camille',
+            'name' => 'Martin',
+        ]);
+
+        Livewire::test(Index::class)
+            ->call('edit', $licensee->id)
+            ->assertSet('editingLicensee.id', $licensee->id)
+            ->assertDispatched('licensee-form-edit');
     }
 
     public function test_licensee_index_displays_ten_results_per_page(): void
@@ -164,7 +178,7 @@ class LicenseeTest extends TestCase
                     'roles' => [
                         Member::TYPE_PLAYER => false,
                         Member::TYPE_COACH => true,
-                        Member::TYPE_OTM => false,
+                        Member::TYPE_SUB => false,
                     ],
                 ],
                 [
@@ -172,7 +186,7 @@ class LicenseeTest extends TestCase
                     'roles' => [
                         Member::TYPE_PLAYER => true,
                         Member::TYPE_COACH => false,
-                        Member::TYPE_OTM => false,
+                        Member::TYPE_SUB => false,
                     ],
                 ],
             ])
@@ -208,6 +222,51 @@ class LicenseeTest extends TestCase
             'team_id' => $teamA->id,
             'type' => Member::TYPE_COACH,
             'active' => false,
+        ]);
+    }
+
+    public function test_licensee_form_assigns_and_removes_club_roles(): void
+    {
+        Livewire::test(Form::class)
+            ->assertSee('Rôle dans le club')
+            ->assertSee('OTM')
+            ->assertSee('Arbitre')
+            ->set('firstname', 'Camille')
+            ->set('name', 'Martin')
+            ->set('clubRoles.otm', true)
+            ->set('clubRoles.referee', true)
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $licensee = Licensee::query()->firstOrFail();
+        $this->assertDatabaseHas('club_members', [
+            'licensee_id' => $licensee->id,
+            'role' => Cmember::ROLE_OTM,
+            'active' => true,
+        ]);
+        $this->assertDatabaseHas('club_members', [
+            'licensee_id' => $licensee->id,
+            'role' => Cmember::ROLE_REFEREE,
+            'active' => true,
+        ]);
+        $this->assertFalse($licensee->members()->where('type', Member::TYPE_OTM)->exists());
+
+        Livewire::test(Form::class, ['licensee' => $licensee])
+            ->assertSet('clubRoles.otm', true)
+            ->assertSet('clubRoles.referee', true)
+            ->set('clubRoles.otm', false)
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('club_members', [
+            'licensee_id' => $licensee->id,
+            'role' => Cmember::ROLE_OTM,
+            'active' => false,
+        ]);
+        $this->assertDatabaseHas('club_members', [
+            'licensee_id' => $licensee->id,
+            'role' => Cmember::ROLE_REFEREE,
+            'active' => true,
         ]);
     }
 

@@ -37,7 +37,6 @@ class Edit extends Component
     public $members;
     public $selected;
     public $places;
-    public $otms;
     public $memberToAddId = null;
 
 
@@ -102,12 +101,6 @@ class Edit extends Component
                     ));
                 }
             }
-        }
-        $this->otms = [];
-        foreach($this->members as $member) {
-           if ($member->isotm()) {
-            $this->otms[] = $member;
-           }
         }
 
         $this->generateMessage();

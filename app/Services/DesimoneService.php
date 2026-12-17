@@ -89,7 +89,7 @@ class DesimoneService
         $response = Http::get(self::URL.'/competition/'.urlencode((string) $competitionId));
 
         if ($response->failed()) {
-            throw new \RuntimeException("Erreur Desimone : {$response->body()}");
+            throw new \RuntimeException("Erreur Desimone :".self::URL.'/competition/'.urlencode((string) $competitionId)." {$response->body()}");
         }
 
         $competition = $response->json();

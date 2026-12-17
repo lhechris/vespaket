@@ -141,49 +141,4 @@
         </tbody>
     </x-table.wrapper>
 
-
-    <div class="flex gap-4 mb-2 mt-2">
-        <h2 class="text-lg font-semibold mb-4">{{ __('vespaket.otm_full') }}</h2>
-    </div>
-    <x-table.wrapper>
-        <x-table.thead>
-            <tr>
-                <x-table.th>{{ __('Name') }}</x-table.th>
-                <x-table.th>{{ __('vespaket.licence') }}</x-table.th>
-                <x-table.th></x-table.th>
-            </tr>
-        </x-table.thead>
-        <tbody>
-            @forelse($otms as $otm)
-            <x-table.tr>
-                @if ($editingMemberId === $otm->id)
-                    <x-table.td>
-                        <input type="text" wire:model="editingMember.prenom" class="w-full rounded border-gray-700 bg-yellow-200 px-2 py-1 text-black">
-                        @error('editingMember.prenom') <span class="text-red-400">{{ $message }}</span> @enderror
-                        <input type="text" wire:model="editingMember.name" class="w-full rounded border-gray-700 bg-yellow-200 px-2 py-1 text-black">
-                        @error('editingMember.name') <span class="text-red-400">{{ $message }}</span> @enderror
-                    </x-table.td>
-                    <x-table.td>
-                        <input type="text" wire:model="editingMember.licence" class="w-full rounded border-gray-700 bg-yellow-200 px-2 py-1 text-black">
-                        @error('editingMember.licence') <span class="text-red-400">{{ $message }}</span> @enderror
-                    </x-table.td>
-                @else
-                    <x-table.td>{{ $otm->licensee->firstname }} {{ $otm->licensee->name }}</x-table.td>
-                    <x-table.td>{{ $otm->licensee->licence ?? '.....' }}</x-table.td>
-                @endif
-                <x-table.td>
-                    @if ($editingMemberId === $otm->id)
-                        <button wire:click="saveMember" type="button" class="mr-2 text-sm text-green-400 hover:underline">{{ __('actions.save') }}</button>
-                        <button wire:click="cancelEdit" type="button" class="text-sm text-gray-300 hover:underline">{{ __('actions.cancel') }}</button>
-                    @else
-                        <button wire:click="editMember({{ $otm->id }})" type="button" class="text-sm text-white hover:underline">{{ __('actions.edit') }}</button>
-                    @endif
-                </x-table.td>
-            </x-table.tr>
-            @empty
-            <tr class="text-gray-500"> {{ __('vespaket.no_otm') }}</tr>
-            @endforelse
-        </tbody>
-    </x-table.wrapper>
-
 </div>

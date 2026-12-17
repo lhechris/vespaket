@@ -3,12 +3,14 @@
 namespace Tests\Feature;
 
 use App\Livewire\Dashboard;
+use App\Models\Cmember;
 use App\Models\Event;
 use App\Models\Game;
 use App\Models\Licensee;
 use App\Models\Member;
 use App\Models\Team;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -16,6 +18,66 @@ use Tests\TestCase;
 class DashboardPendingGamesTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_club_dashboard_groups_home_games_by_date_in_chronological_order(): void
+    {
+        Carbon::setTestNow('2026-12-01 10:00:00');
+
+        $user = User::factory()->create(['role' => User::ROLE_COACH]);
+        $licensee = Licensee::create([
+            'firstname' => 'Alice',
+            'name' => 'Dupont',
+        ]);
+        $user->licensees()->attach($licensee);
+        $licensee->cmembers()->create([
+            'role' => Cmember::ROLE_OTM,
+            'active' => true,
+        ]);
+
+        $team = Team::factory()->create(['name' => 'Équipe domicile']);
+        $otherTeam = Team::factory()->create(['name' => 'Autre équipe']);
+
+        Game::factory()->create([
+            'team_id' => $team->id,
+            'team_home' => $team->name,
+            'team_away' => 'Adversaire du soir',
+            'date' => '2026-12-03 18:00:00',
+        ]);
+        Game::factory()->create([
+            'team_id' => $team->id,
+            'team_home' => $team->name,
+            'team_away' => 'Adversaire du matin',
+            'date' => '2026-12-02 09:00:00',
+        ]);
+        Game::factory()->create([
+            'team_id' => $otherTeam->id,
+            'team_home' => $otherTeam->name,
+            'team_away' => 'Adversaire du second match',
+            'date' => '2026-12-02 11:00:00',
+        ]);
+        Game::factory()->create([
+            'team_id' => $team->id,
+            'team_home' => 'Équipe adverse',
+            'team_away' => $team->name,
+            'date' => '2026-12-02 08:00:00',
+        ]);
+
+        try {
+            $response = Livewire::actingAs($user)
+                ->test(Dashboard::class)
+                ->call('setTab', 'Alice*club*')
+                ->assertSeeInOrder([
+                    'Adversaire du matin',
+                    'Adversaire du second match',
+                    'Adversaire du soir',
+                ])
+                ->assertDontSee('Équipe adverse');
+
+            $this->assertSame(2, substr_count($response->html(), '<table'));
+        } finally {
+            Carbon::setTestNow();
+        }
+    }
 
     public function test_dashboard_combines_games_and_events_from_all_members_of_a_licensee(): void
     {

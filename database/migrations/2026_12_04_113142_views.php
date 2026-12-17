@@ -39,7 +39,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement("DROP VIEW vgame_member");
-        DB::statement("DROP VIEW vgames");
+        DB::statement("DROP VIEW IF EXISTS vgame_member");
+        DB::statement("DROP VIEW IF EXISTS vgames");
+        DB::statement("DROP VIEW IF EXISTS vmembers");
     }
 };

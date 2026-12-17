@@ -39,7 +39,7 @@ class ManageMembers extends Component
     {
         $this->authorize('TeamAccess', $this->team);
 
-        if (! in_array($role, [Member::TYPE_PLAYER, Member::TYPE_COACH, Member::TYPE_OTM, Member::TYPE_SUB], true)) {
+        if (! in_array($role, [Member::TYPE_PLAYER, Member::TYPE_COACH, Member::TYPE_SUB], true)) {
             throw ValidationException::withMessages([
                 'role' => 'Le rôle sélectionné est invalide.',
             ]);

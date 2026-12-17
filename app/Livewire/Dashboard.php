@@ -12,6 +12,7 @@ use Carbon\Carbon;
 class Dashboard extends Component
 {
     public $licensees;
+    public $clicensees;
     public $teams;
     public $hasSubscription;
     public $activeTab;
@@ -57,10 +58,16 @@ class Dashboard extends Component
                     ->whereHas('games', fn ($games) => $games->where('game_member.called', true))
                     ->with([
                         'games' => fn ($games) => $games->where('game_member.called', true),
-                        'events'=> fn ($games) => $games->where('event_member.called', true),
+                        'events' => fn ($events) => $events->where('event_member.called', true),
                     ]),
             ])
             ->get();
+        $this->clicensees = auth()->user()->licensees()
+            ->with(["cmembers" => fn ($query) => $query
+                    ->with(['games'])
+                   ])
+            ->get();
+
     }
 
     public function setTab(string $tab)
@@ -139,6 +146,21 @@ class Dashboard extends Component
                     .'-'.$nextActivity['member']->id
                     .'-'.$nextActivity['activity']->id
                 : null;
+        }
+
+        $homeGames = Game::query()
+            ->with('team')
+            ->get()
+            ->filter(fn (Game $game): bool => $game->isDomicile())
+            ->sortBy(fn (Game $game): int => Carbon::parse($game->date)->getTimestamp())
+            ->values();
+
+        $gamesByDate = $homeGames->groupBy(
+            fn (Game $game): string => Carbon::parse($game->date)->toDateString()
+        );
+
+        foreach ($this->clicensees as $licensee) {
+            $licensee->gamesByDate = $gamesByDate;
         }
 
         if (auth()->user() && auth()->user()->isCoach()){

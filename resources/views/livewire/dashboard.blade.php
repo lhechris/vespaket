@@ -94,19 +94,33 @@
     <div class="mt-6">
         <nav class="flex flex-wrap gap-2 bg-white rounded-full border border-gray-200 p-2 shadow-sm">
         @foreach($licensees as $licensee)
+        @if(count($licensee->combined)>0)
             <button wire:click="setTab('{{$licensee->firstname}}')"
                     class="px-2 sm:px-4 py-2 rounded-full text-sm font-semibold {{ $activeTab === $licensee->firstname ? 'bg-gray-500 text-white' : 'bg-transparent text-gray-700 hover:bg-gray-100' }}">
                 <p class="text-lg">{{ $licensee->firstname }}</p>
             </button>
-        @endforeach    
+        @endif
+        @endforeach
+        @foreach($clicensees as $licensee)
+            @if(count($licensee->cmembers)>0)
+            <button wire:click="setTab('{{$licensee->firstname}}*club*')"
+                    class="px-2 sm:px-4 py-2 rounded-full text-sm font-semibold {{ $activeTab === $licensee->firstname.'*club*' ? 'bg-gray-500 text-white' : 'bg-transparent text-gray-700 hover:bg-gray-100' }}">
+                <p class="text-lg">{{ $licensee->firstname }}</p>
+                @foreach($licensee->cmembers as $cmember)
+                {{ __('vespaket.'.$cmember->role) }}
+                @endforeach
+
+            </button>
+            @endif
+        @endforeach
         </nav>
     </div>
     @endif
 
     
     <div class="p-5 rounded-2xl ">
-@forelse($licensees as $licensee)
-@if($activeTab==$licensee->firstname)
+    @forelse($licensees as $licensee)
+    @if($activeTab==$licensee->firstname)
 
         <h2 class="text-grey-900 font-bold mb-4">
             {{ __('vespaket.presence_of', ["name" => $licensee->firstname])  }}
@@ -115,12 +129,12 @@
             @forelse($licensee->combined as $entry)
                 @php($activity = $entry['activity'])
                 @php($member = $entry['member'])
-                @if($activity instanceof \App\Models\Event && (!$member->isotm()))
+                @if($activity instanceof \App\Models\Event )
                 <livewire:event.card 
                     :event="$activity" :member="$member"
                     :key="'event-'.$member->id.'-'.$activity->id"
                 ></livewire:event.card>                
-                @elseif($activity instanceof \App\Models\Game && (!$member->isotm() || $activity->isDomicile()))
+                @elseif($activity instanceof \App\Models\Game )
                     <livewire:game.card 
                         :game="$activity"
                             :member="$member"
@@ -131,11 +145,16 @@
                 <p class="text-gray-500">{{ __('vespaket.no_match') }}</p>
             @endforelse
         </x-cards-scroll>
-@endif
-@empty
-        <p class="text-gray-500">{{ __('vespaket.no_member') }}</p>
-@endforelse
+    @endif
 
+    @empty
+        <p class="text-gray-500">{{ __('vespaket.no_member') }}</p>
+    @endforelse
+    @foreach($clicensees as $clicensee)
+    @if($activeTab==$clicensee->firstname.'*club*')
+    <livewire:game.official :licensee="$clicensee"/>
+    @endif
+    @endforeach
     </div>
 
 </div>

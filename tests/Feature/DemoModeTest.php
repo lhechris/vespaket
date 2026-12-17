@@ -28,7 +28,7 @@ class DemoModeTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_demo_seeder_creates_players_and_otms_for_all_teams(): void
+    public function test_demo_seeder_creates_players_for_all_teams(): void
     {
         config(['app.demo' => true]);
 
@@ -46,7 +46,6 @@ class DemoModeTest extends TestCase
             $team = Team::query()->where('name', $name)->firstOrFail();
 
             $this->assertSame(10, $team->players()->count());
-            $this->assertSame(2, $team->otms()->count());
         }
 
         $this->assertDatabaseCount('games', 0);
