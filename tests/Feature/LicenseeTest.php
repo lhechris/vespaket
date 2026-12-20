@@ -239,17 +239,16 @@ class LicenseeTest extends TestCase
             ->assertHasNoErrors();
 
         $licensee = Licensee::query()->firstOrFail();
-        $this->assertDatabaseHas('club_members', [
+        $this->assertDatabaseHas('cmembers', [
             'licensee_id' => $licensee->id,
             'role' => Cmember::ROLE_OTM,
             'active' => true,
         ]);
-        $this->assertDatabaseHas('club_members', [
+        $this->assertDatabaseHas('cmembers', [
             'licensee_id' => $licensee->id,
             'role' => Cmember::ROLE_REFEREE,
             'active' => true,
         ]);
-        $this->assertFalse($licensee->members()->where('type', Member::TYPE_OTM)->exists());
 
         Livewire::test(Form::class, ['licensee' => $licensee])
             ->assertSet('clubRoles.otm', true)
@@ -258,12 +257,12 @@ class LicenseeTest extends TestCase
             ->call('save')
             ->assertHasNoErrors();
 
-        $this->assertDatabaseHas('club_members', [
+        $this->assertDatabaseHas('cmembers', [
             'licensee_id' => $licensee->id,
             'role' => Cmember::ROLE_OTM,
             'active' => false,
         ]);
-        $this->assertDatabaseHas('club_members', [
+        $this->assertDatabaseHas('cmembers', [
             'licensee_id' => $licensee->id,
             'role' => Cmember::ROLE_REFEREE,
             'active' => true,

@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Models\Invitation;
 use App\Models\Licensee;
 use App\Models\Member;
+use App\Models\Cmember;
 use App\Models\Team;
 use App\Models\Training;
 use App\Models\User;
@@ -26,15 +27,14 @@ class DemoSeeder extends Seeder
         'U15M1', 'U15F1', 'U18M1', 'U18F1', 'SG1',
     ];
 
-    public const PLAYER_COUNT = 100;
-
+    public const PLAYER_PER_TEAM = 10;
     public const OTM_COUNT = 20;
 
     public function run(): void
     {
         DB::transaction(function (): void {
             $faker = FakerFactory::create('fr_FR');
-            $faker->seed(20261130);
+            $faker->seed(20261130); // permet de produire les données identique à chaque fois
 
             $this->removePreviousDemoAccountsAndMembers();
 
@@ -51,7 +51,6 @@ class DemoSeeder extends Seeder
             );
 
             $playerNumber = 0;
-            $otmNumber = 0;
 
             foreach ($teams as $team) {
                 if (substr($team->name,0,3) === 'U11') {
@@ -76,7 +75,7 @@ class DemoSeeder extends Seeder
                     'name' => 'Fautes','team_id' => $team->id,'display' => GameOption::DISP_STAT,
                     'type' => GameOption::TYPE_NUM,'order' => 4
                 ]);
-                for ($index = 0; $index < 10; $index++) {
+                for ($index = 0; $index < self::PLAYER_PER_TEAM; $index++) {
                     $playerNumber++;
                     $this->seedMember(
                         $team,
@@ -84,23 +83,16 @@ class DemoSeeder extends Seeder
                         'PLAYER',
                         $playerNumber,
                         Member::TYPE_PLAYER,
-                        User::ROLE_PLAYER,
+                        User::ROLE_PARENT,
                         $playerNumber,
                     );
                 }
+            }
 
-                for ($index = 0; $index < 2; $index++) {
-                    $otmNumber++;
-                    $this->seedMember(
-                        $team,
-                        $faker,
-                        'OTM',
-                        $otmNumber,
-                        Member::TYPE_OTM,
-                        User::ROLE_PARENT,
-                        null,
-                    );
-                }
+            $otmNumber = 0;
+            for ($index = 0; $index < self::OTM_COUNT; $index++) {
+                $otmNumber++;
+                $this->seedCmember($faker,$otmNumber,Cmember::ROLE_OTM,User::ROLE_PLAYER);
             }
 
             $team = $teams['U13F2'];
@@ -163,6 +155,36 @@ class DemoSeeder extends Seeder
         $member->type = $memberType;
         $member->numero = $jerseyNumber;
         $member->save();
+    }
+
+    private function seedCmember(
+        Generator $faker,
+        int $number,
+        string $cmemberRole,
+        string $userRole
+    ): void {
+        $licensee = Licensee::updateOrCreate(
+            ['licence' => sprintf('STAF%03d', $number)],
+            ['name' => $faker->lastName(), 'firstname' => $faker->firstName()]
+        );
+
+        $email = sprintf('demostaf-%03d@example.com', $number);
+        $user = User::firstOrCreate(
+            ['email' => $email],
+            [
+                'name' => $licensee->name,
+                'firstname' => $licensee->firstname,
+                'password' => Str::random(48),
+                'role' => $userRole,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        $user->licensees()->syncWithoutDetaching([$licensee->id]);
+
+        $cmember = CMember::query()->firstOrNew(['licensee_id' => $licensee->id]);
+        $cmember->role = $cmemberRole;
+        $cmember->save();
     }
 
     private function removePreviousDemoAccountsAndMembers(): void

@@ -6,6 +6,7 @@ use App\Models\Game;
 use App\Models\GameMemberOption;
 use App\Models\GameOption;
 use App\Models\Member;
+use App\Models\Cmember;
 use Livewire\Component;
 
 class Show extends Component
@@ -92,6 +93,17 @@ class Show extends Component
 
     public function render()
     {
+        $isDomicile = $this->game->isDomicile();
+        $availableOtms = $this->game->cmembers()
+            ->where('cmembers.role', Cmember::ROLE_OTM)
+            ->where('cmembers.active', true)
+            ->wherePivot('availability', 'yes')
+            ->wherePivot('selected', true)
+            ->with('licensee')
+            ->get()
+            ->sortBy(fn (Cmember $cmember) => mb_strtolower($cmember->licensee?->firstname ?? ''));
+
+
         $options = GameOption::where('team_id', $this->game->team_id)
             ->whereIn('display', [GameOption::DISP_ALL, GameOption::DISP_ALL_EDITABLE])
             ->orderBy('order')
@@ -99,6 +111,8 @@ class Show extends Component
 
         return view('livewire.game.show', [
             'options' => $options,
+            'isDomicile' => $isDomicile,
+            'availableOtms' => $availableOtms,
         ])->layout('layouts.app');
     }
 }

@@ -1,11 +1,17 @@
-<div class="flex flex-col gap-4">
+<div
+    x-data
+    x-on:gymnase-form-edit.window="$nextTick(() => $refs.gymnaseForm.scrollIntoView({ behavior: 'smooth', block: 'start' }))"
+    class="flex flex-col gap-4"
+>
     <div class="flex justify-end">
         <button wire:click="create" class="bg-black text-yellow-400 px-4 py-2 rounded-lg font-semibold">
             {{ __('actions.new')}}
         </button>
     </div>
 
-    <livewire:gymnase.form :place="$editingPlace" :key="'gymnase-form-' . ($editingPlace?->id ?? 'new')" />
+    <div x-ref="gymnaseForm" class="scroll-mt-6">
+        <livewire:gymnase.form :place="$editingPlace" :key="'gymnase-form-' . ($editingPlace?->id ?? 'new')" />
+    </div>
 
     <table class="w-full text-left rtl:text-right text-body text-yellow-400 ">
         <thead  class="bg-black border-b border-default">

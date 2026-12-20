@@ -37,7 +37,7 @@
                     :event="$activity" :member="$member"
                     :key="'event-'.$member->id.'-'.$activity->id"
                 ></livewire:event.card>                
-                @elseif($activity instanceof \App\Models\Game && ($activity->isDomicile()))
+                @elseif($activity instanceof \App\Models\Game)
                 <livewire:game.card 
                     :game="$activity"
                     :member="$member"

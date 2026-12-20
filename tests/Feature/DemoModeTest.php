@@ -36,10 +36,11 @@ class DemoModeTest extends TestCase
 
         $this->assertDatabaseCount('licensees', 120);
         $this->assertDatabaseCount('users', 120);
-        $this->assertDatabaseCount('members', 120);
+        $this->assertDatabaseCount('members', 100);
+        $this->assertDatabaseCount('cmembers', 20);
         $this->assertDatabaseCount('teams', 10);
-        $this->assertSame(100, User::query()->where('role', User::ROLE_PLAYER)->count());
-        $this->assertSame(20, User::query()->where('role', User::ROLE_PARENT)->count());
+        $this->assertSame(20, User::query()->where('role', User::ROLE_PLAYER)->count());
+        $this->assertSame(100, User::query()->where('role', User::ROLE_PARENT)->count());
         $this->assertDatabaseMissing('users', ['email' => DemoSeeder::USER_EMAIL]);
 
         foreach (DemoSeeder::TEAM_NAMES as $name) {
@@ -63,7 +64,8 @@ class DemoModeTest extends TestCase
         $this->assertDatabaseCount('teams', 10);
         $this->assertDatabaseCount('licensees', 120);
         $this->assertDatabaseCount('users', 120);
-        $this->assertDatabaseCount('members', 120);
+        $this->assertDatabaseCount('members', 100);
+        $this->assertDatabaseCount('cmembers', 20);
         $this->assertDatabaseCount('games', 0);
         $this->assertDatabaseCount('trainings', 1);
         $this->assertDatabaseCount('events', 1);
@@ -79,12 +81,13 @@ class DemoModeTest extends TestCase
         $this->assertDatabaseMissing('users', ['email' => DemoSeeder::USER_EMAIL]);
         $this->assertDatabaseCount('licensees', 120);
         $this->assertDatabaseCount('users', 120);
-        $this->assertDatabaseCount('members', 120);
+        $this->assertDatabaseCount('members', 100);
+        $this->assertDatabaseCount('cmembers', 20);
         $this->assertDatabaseCount('championships', 10);
         $this->assertDatabaseCount('teams', 10);
         $this->assertDatabaseCount('championship_games', 450);
         $this->assertDatabaseCount('games', 90);
-        $this->assertDatabaseCount('game_member', 1080);
+        $this->assertDatabaseCount('game_member', 900);
     }
 
     public function test_demo_page_only_offers_teams_without_an_owner_or_coach_member(): void

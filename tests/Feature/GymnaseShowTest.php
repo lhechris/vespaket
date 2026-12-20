@@ -34,6 +34,22 @@ class GymnaseShowTest extends TestCase
             ->assertSet('attrlng', 2.3522);
     }
 
+    public function test_editing_a_place_dispatches_an_event_to_scroll_to_the_form(): void
+    {
+        $place = Place::create([
+            'label' => 'Complexe Sportif Test',
+            'city' => 'Paris',
+            'cp' => '75000',
+            'address' => '1 rue de la Paix',
+            'lat' => 48.8566,
+            'lng' => 2.3522,
+        ]);
+
+        Livewire::test(Show::class)
+            ->call('edit', $place->id)
+            ->assertDispatched('gymnase-form-edit');
+    }
+
     public function test_places_are_paginated_and_the_page_is_clamped_after_deletion(): void
     {
         $places = collect(range(1, 11))->map(fn (int $number): Place => Place::create([

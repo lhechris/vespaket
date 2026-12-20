@@ -7,6 +7,7 @@ use App\Livewire\Team\ManageMembers;
 use App\Models\Game;
 use App\Models\GameMemberOption;
 use App\Models\GameOption;
+use App\Models\Cmember;
 use App\Models\Member;
 use App\Models\Licensee;
 use App\Models\Place;
@@ -306,6 +307,74 @@ class GameEditTest extends TestCase
             'game_id' => $game->id,
             'member_id' => $member->id,
             'selected' => true,
+        ]);
+    }
+
+    public function test_home_game_can_add_and_manage_available_otms(): void
+    {
+        $team = Team::factory()->create();
+        $game = Game::factory()->create([
+            'team_id' => $team->id,
+            'team_home' => $team->name,
+            'team_away' => 'Adversaire',
+        ]);
+        $availableLicensee = Licensee::create([
+            'firstname' => 'Alice',
+            'name' => 'Disponible',
+        ]);
+        $availableOtm = $availableLicensee->cmembers()->create([
+            'role' => Cmember::ROLE_OTM,
+            'active' => true,
+        ]);
+        $unavailableLicensee = Licensee::create([
+            'firstname' => 'Benoit',
+            'name' => 'Non disponible',
+        ]);
+        $unavailableOtm = $unavailableLicensee->cmembers()->create([
+            'role' => Cmember::ROLE_OTM,
+            'active' => true,
+        ]);
+        $game->cmembers()->attach($availableOtm->id, [
+            'availability' => 'yes',
+            'selected' => false,
+        ]);
+        $game->cmembers()->attach($unavailableOtm->id, [
+            'availability' => 'no',
+            'selected' => false,
+        ]);
+
+        Livewire::test(Edit::class, ['game' => $game])
+            ->assertSee('Alice')
+            ->assertSee('Benoit')
+            ->call('toggleCmemberSelection', $availableOtm->id);
+
+        $this->assertDatabaseHas('cmember_game', [
+            'game_id' => $game->id,
+            'cmember_id' => $availableOtm->id,
+            'selected' => true,
+        ]);
+
+        Livewire::test(Edit::class, ['game' => $game])
+            ->call('addOtm')
+            ->assertHasErrors('cmemberToAddId')
+            ->set('cmemberToAddId', $unavailableOtm->id)
+            ->call('addOtm');
+
+        $this->assertDatabaseHas('cmember_game', [
+            'game_id' => $game->id,
+            'cmember_id' => $unavailableOtm->id,
+            'availability' => 'yes',
+            'selected' => false,
+        ]);
+
+        Livewire::test(Edit::class, ['game' => $game])
+            ->call('setCmemberAvailability', $availableOtm->id, 'no');
+
+        $this->assertDatabaseHas('cmember_game', [
+            'game_id' => $game->id,
+            'cmember_id' => $availableOtm->id,
+            'availability' => 'no',
+            'selected' => false,
         ]);
     }
 

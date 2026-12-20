@@ -245,7 +245,62 @@
     <div class="flex flex-col lg:flex-row gap-4">
         <div>
             <h2>{{ __('vespaket.otm') }}</h2>
+            @if($availableOtms->isNotEmpty())
+                <table class="w-full text-sm text-left text-yellow-400 max-w-lg">
+                    <thead class="bg-black border-b border-default">
+                        <tr>
+                            <th scope="col" class="px-2 sm:px-6 py-3 font-bold">{{ __('Name') }}</th>
+                            <th scope="col" class="px-2 sm:px-6 py-3 font-bold">{{ __('vespaket.availability') }}</th>
+                            <th scope="col" class="px-2 sm:px-6 py-3 font-bold">{{ __('vespaket.selected') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($availableOtms as $otm)
+                            <tr class="odd:bg-gray-700 even:bg-gray-800 border-b border-default">
+                                <td class="px-2 sm:px-6 py-4">{{ $otm->licensee?->firstname }} {{ $otm->licensee?->name }}</td>
+                                <td class="px-2 sm:px-6 py-4 text-black">
+                                    <button wire:click="setCmemberAvailability({{ $otm->id }}, 'yes')"
+                                        class="px-1 py-1 rounded bg-green-500 text-white">
+                                        ✔️
+                                    </button>
+                                    <button wire:click="setCmemberAvailability({{ $otm->id }}, 'no')"
+                                        class="px-1 py-1 rounded bg-gray-200">
+                                        ❌
+                                    </button>
+                                </td>
+                                <td class="px-2 sm:px-6 py-4">
+                                    <button wire:click="toggleCmemberSelection({{ $otm->id }})"
+                                        class="px-3 py-1 rounded font-semibold {{ $otm->pivot->selected ? 'bg-green-500' : 'bg-red-500' }}">
+                                        {{ $otm->pivot->selected ? __('Yes') : __('No') }}
+                                    </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p>{{ __('vespaket.no_otm') }}</p>
+            @endif
 
+            @if($unavailableOtms->isNotEmpty())
+                <form wire:submit="addOtm" class="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <select wire:model="cmemberToAddId" class="rounded border border-gray-300 px-3 py-2 text-black">
+                        <option value="">-- {{ __('vespaket.select_unavailable_otm') }} --</option>
+                        @foreach($unavailableOtms as $otm)
+                            <option value="{{ $otm->id }}">
+                                {{ $otm->licensee?->firstname }} {{ $otm->licensee?->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <button type="submit"
+                        class="self-start rounded bg-green-600 px-3 py-2 font-semibold text-white hover:bg-green-700">
+                        {{ __('vespaket.add_otm') }}
+                    </button>
+                </form>
+                @error('cmemberToAddId')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            @endif
         </div>        
     </div>
     @endif

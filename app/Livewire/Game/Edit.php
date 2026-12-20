@@ -8,6 +8,7 @@ use App\Models\Game;
 use App\Models\GameMemberOption;
 use App\Models\GameOption;
 use App\Models\Member;
+use App\Models\Cmember;
 use App\Models\Place;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
@@ -38,6 +39,7 @@ class Edit extends Component
     public $selected;
     public $places;
     public $memberToAddId = null;
+    public ?int $cmemberToAddId = null;
 
 
     public function mount()
@@ -336,6 +338,67 @@ class Edit extends Component
 
     }
 
+    public function setCmemberAvailability(int $cmemberId, string $value): void
+    {
+        validator(['value' => $value], [
+            'value' => ['required', 'in:yes,no'],
+        ])->validate();
+
+        $cmember = $this->findActiveOtm($cmemberId);
+        $pivotAttributes = ['availability' => $value];
+        if ($value === 'no') {
+            $pivotAttributes['selected'] = false;
+        }
+
+        $this->game->cmembers()->syncWithoutDetaching([
+            $cmember->id => $pivotAttributes,
+        ]);
+
+        $this->loaddata();
+    }
+
+    public function toggleCmemberSelection(int $cmemberId): void
+    {
+        $cmember = $this->findActiveOtm($cmemberId);
+        $gameCmember = $this->game->cmembers()
+            ->wherePivot('availability', 'yes')
+            ->whereKey($cmember->id)
+            ->firstOrFail();
+
+        $this->game->cmembers()->updateExistingPivot($cmember->id, [
+            'selected' => ! (bool) $gameCmember->pivot->selected,
+        ]);
+
+        $this->loaddata();
+    }
+
+    public function addOtm(): void
+    {
+        $validated = $this->validate([
+            'cmemberToAddId' => ['required', 'integer'],
+        ]);
+
+        $cmember = $this->findActiveOtm((int) $validated['cmemberToAddId']);
+        $this->game->cmembers()->syncWithoutDetaching([
+            $cmember->id => ['availability' => 'yes'],
+        ]);
+
+        $this->cmemberToAddId = null;
+        $this->resetValidation();
+        $this->loaddata();
+    }
+
+    private function findActiveOtm(int $cmemberId): Cmember
+    {
+        abort_unless($this->game->isDomicile(), 404);
+
+        return Cmember::query()
+            ->whereKey($cmemberId)
+            ->where('role', Cmember::ROLE_OTM)
+            ->where('active', true)
+            ->firstOrFail();
+    }
+
     public function setGameOption($memberId, $optionId, $value)
     {
         GameMemberOption::updateOrCreate(
@@ -439,10 +502,28 @@ class Edit extends Component
             ->get()
             ->sortBy(fn ($member) => mb_strtolower($member->licensee?->firstname ?? ''));
 
+        $availableOtms = $this->game->cmembers()
+            ->where('cmembers.role', Cmember::ROLE_OTM)
+            ->where('cmembers.active', true)
+            ->wherePivot('availability', 'yes')
+            ->with('licensee')
+            ->get()
+            ->sortBy(fn (Cmember $cmember) => mb_strtolower($cmember->licensee?->firstname ?? ''));
+
+        $unavailableOtms = Cmember::query()
+            ->where('role', Cmember::ROLE_OTM)
+            ->where('active', true)
+            ->whereNotIn('id', $availableOtms->modelKeys())
+            ->with('licensee')
+            ->get()
+            ->sortBy(fn (Cmember $cmember) => mb_strtolower($cmember->licensee?->firstname ?? ''));
+
         return view('livewire.game.edit', [
             'isDomicile' => $isDomicile,
             'hasStats' => $hasStats,
             'availableMembers' => $availableMembers,
+            'availableOtms' => $availableOtms,
+            'unavailableOtms' => $unavailableOtms,
         ])->layout('layouts.app');
     }
 }

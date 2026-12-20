@@ -59,6 +59,7 @@ class Show extends Component
     public function edit(int $id): void
     {
         $this->editingPlace = Place::findOrFail($id);
+        $this->dispatch('gymnase-form-edit');
     }
 
     public function delete(int $id): void

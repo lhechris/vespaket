@@ -116,4 +116,33 @@
             </tbody>
         </table>
     </div>
+
+    @if($isDomicile)
+    <div class="flex flex-col lg:flex-row gap-4">
+        <div>
+            @if($availableOtms->isNotEmpty())
+                <table class="w-full text-sm text-left text-yellow-400 max-w-lg">
+                    <thead class="bg-black border-b border-default">
+                        <tr>
+                            <th scope="col" class="px-2 sm:px-6 py-3 font-bold">{{ __('vespaket.otm') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($availableOtms as $otm)
+                            <tr class="odd:bg-gray-700 even:bg-gray-800 border-b border-default">
+                                <td class="px-2 sm:px-6 py-4">{{ $otm->licensee?->firstname }} {{ $otm->licensee?->name }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p>{{ __('vespaket.no_otm') }}</p>
+            @endif
+
+        </div>        
+    </div>
+    @endif
+
+
+
 </div>
